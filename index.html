@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Modelo v5 — efeito de vidro (glassmorphism) na navegação, busca, barra do carrinho, telas e rodapé de detalhes. Base: v4. -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -33,7 +34,10 @@
   /* ---------- Busca ---------- */
   .searchbar{padding:16px 20px 4px}
   .searchbar input{
-    width:100%;background:#1c1611;border:1px solid #3a2f24;border-radius:10px;color:#f4ede1;
+    width:100%;background:rgba(28,22,17,.72);
+    -webkit-backdrop-filter:blur(12px) saturate(140%);
+    backdrop-filter:blur(12px) saturate(140%);
+    border:1px solid rgba(255,255,255,.10);border-radius:10px;color:#f4ede1;
     font-size:16px;padding:13px 15px;outline:none;
   }
   .searchbar input::placeholder{color:#8a7d6e}
@@ -42,7 +46,10 @@
   /* ---------- Navegação ---------- */
   nav{
     position:sticky;top:0;z-index:15;
-    background:#100d0a;border-bottom:1px solid #2a211a;
+    background:rgba(16,13,10,.72);
+    -webkit-backdrop-filter:blur(14px) saturate(140%);
+    backdrop-filter:blur(14px) saturate(140%);
+    border-bottom:1px solid rgba(255,255,255,.08);
     display:flex;overflow-x:auto;padding:0 12px;scrollbar-width:none;
   }
   nav::-webkit-scrollbar{display:none}
@@ -110,13 +117,17 @@
   .cart-bar{
     position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:30;
     width:min(560px,calc(100% - 32px));
-    display:none;background:#e8a33d;color:#161210;border:0;border-radius:12px;
+    display:none;background:rgba(28,22,17,.82);
+    -webkit-backdrop-filter:blur(16px) saturate(140%);
+    backdrop-filter:blur(16px) saturate(140%);
+    color:#f4ede1;border:1px solid rgba(255,255,255,.12);border-radius:12px;
     font-size:16px;font-weight:800;padding:16px 20px;cursor:pointer;
     box-shadow:0 8px 24px rgba(0,0,0,.45);
     justify-content:space-between;align-items:center;gap:10px;
   }
   .cart-bar.show{display:flex}
-  .cart-bar .count{background:#161210;color:#e8a33d;border-radius:999px;font-size:13px;padding:2px 9px;margin-left:8px}
+  .cart-bar .count{background:#e8a33d;color:#161210;border-radius:999px;font-size:13px;padding:2px 9px;margin-left:8px}
+  .cart-bar #cart-total{color:#e8a33d}
 
   /* ---------- Overlays / sheets ---------- */
   .overlay{
@@ -126,7 +137,10 @@
   .overlay.open{display:flex}
   .sheet{
     width:100%;max-width:600px;max-height:88vh;overflow-y:auto;
-    background:#1c1611;border-radius:18px 18px 0 0;padding:8px 20px 20px;
+    background:rgba(28,22,17,.92);
+    -webkit-backdrop-filter:blur(18px) saturate(140%);
+    backdrop-filter:blur(18px) saturate(140%);
+    border-radius:18px 18px 0 0;padding:8px 20px 20px;
   }
   .sheet-grip{width:44px;height:4px;background:#4a3d2e;border-radius:99px;margin:8px auto 14px}
   .sheet-head{display:flex;gap:14px;align-items:flex-start}
@@ -187,7 +201,10 @@
   /* ---------- Tela de detalhes do item ---------- */
   .details-sheet{
     width:100%;max-width:600px;max-height:92vh;overflow-y:auto;
-    background:#1c1611;border-radius:18px 18px 0 0;
+    background:rgba(28,22,17,.92);
+    -webkit-backdrop-filter:blur(18px) saturate(140%);
+    backdrop-filter:blur(18px) saturate(140%);
+    border-radius:18px 18px 0 0;
   }
   .details-photo{background:#2a211a}
   .details-photo img{width:100%;height:260px;object-fit:cover;display:block}
@@ -203,7 +220,10 @@
   .detail-row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid #2a211a;font-size:14px}
   .detail-row span:first-child{color:#b3a393;flex:0 0 auto}
   .detail-row span:last-child{text-align:right;font-weight:600}
-  .details-actions{position:sticky;bottom:0;background:#1c1611;padding:14px 20px 20px;display:flex;flex-direction:column;gap:10px;border-top:1px solid #2a211a;margin-top:20px}
+  .details-actions{position:sticky;bottom:0;background:rgba(28,22,17,.78);
+    -webkit-backdrop-filter:blur(16px) saturate(140%);
+    backdrop-filter:blur(16px) saturate(140%);
+    padding:14px 20px 20px;display:flex;flex-direction:column;gap:10px;border-top:1px solid rgba(255,255,255,.09);margin-top:20px}
   .btn-secondary{
     width:100%;background:transparent;color:#e8a33d;border:1px solid #e8a33d;border-radius:10px;
     font-size:15px;font-weight:800;padding:14px;cursor:pointer;
@@ -219,7 +239,10 @@
   .drawer.open{display:flex}
   .drawer-sheet{
     width:100%;max-width:600px;max-height:92vh;overflow-y:auto;
-    background:#1c1611;border-radius:18px 18px 0 0;padding:8px 20px 24px;
+    background:rgba(28,22,17,.92);
+    -webkit-backdrop-filter:blur(18px) saturate(140%);
+    backdrop-filter:blur(18px) saturate(140%);
+    border-radius:18px 18px 0 0;padding:8px 20px 24px;
   }
   .drawer-sheet h3{font-size:19px;font-weight:800;margin:6px 0 4px}
   .drawer-sheet .sub{font-size:13px;color:#b3a393;margin-bottom:14px}
@@ -257,6 +280,14 @@
   .drawer-error{display:none;margin-top:10px;color:#ff8a75;font-size:13px;font-weight:600;text-align:center}
   .cart-empty{padding:28px 0;text-align:center;color:#b3a393;font-size:15px}
 
+  /* Reserva sem desfoque: aparelhos antigos veem fundo sólido, sem perder leitura. */
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    nav{background:#100d0a;border-bottom-color:#2a211a}
+    .searchbar input{background:#1c1611;border-color:#3a2f24}
+    .cart-bar{background:#1c1611}
+    .sheet,.drawer-sheet,.details-sheet{background:#1c1611}
+    .details-actions{background:#1c1611}
+  }
   @media (min-width:600px){
     .sheet,.drawer-sheet{border-radius:18px;margin-bottom:24px}
     .overlay,.drawer{align-items:center;padding:24px}
