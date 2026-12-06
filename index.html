@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Modelo v6 — correções do estudo (design/UX/LGPD): taxa e prazo de entrega visíveis antes do carrinho, pacote de privacidade, alergênicos por marcação, pagamento explícito, selo Combo do dia, alvos de toque 44px. Base: v5. -->
+<!-- Modelo v6.1 — correções: hero e fotos de detalhes em 1:1 sem cortar o prato; bebidas entram direto no pedido, sem modal. Base: v6. -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -28,8 +28,8 @@
   .status small{font-weight:500;color:#b3a393}
 
   /* ---------- Foto hero (bloco próprio, sem texto por cima) ---------- */
-  .hero-photo{background:#2a211a}
-  .hero-photo img{width:100%;height:200px;object-fit:cover;display:block}
+  .hero-photo{margin:16px 20px 0;border-radius:14px;overflow:hidden;aspect-ratio:1/1;background:#2a211a}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
 
   /* ---------- Busca ---------- */
   .searchbar{padding:16px 20px 4px}
@@ -206,8 +206,8 @@
     backdrop-filter:blur(18px) saturate(140%);
     border-radius:18px 18px 0 0;
   }
-  .details-photo{background:#2a211a}
-  .details-photo img{width:100%;height:260px;object-fit:cover;display:block}
+  .details-photo{background:#2a211a;aspect-ratio:1/1}
+  .details-photo img{width:100%;height:100%;object-fit:cover;display:block}
   .details-body{padding:20px 20px 8px}
   .details-head{display:flex;align-items:baseline;gap:10px}
   .details-head h3{font-size:22px;font-weight:800;line-height:1.25}
@@ -298,6 +298,7 @@
   button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #e8a33d;outline-offset:2px}
   @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
   @media (min-width:600px){
+    .hero-photo{max-width:440px;margin-left:auto;margin-right:auto}
     .sheet,.drawer-sheet{border-radius:18px;margin-bottom:24px}
     .overlay,.drawer{align-items:center;padding:24px}
     .details-sheet{border-radius:18px}
@@ -641,7 +642,7 @@ function renderMenu() {
         html += '<div class="row-body">' + (it.tag ? '<span class="tag-inline">' + it.tag + '</span>' : '') + '<div class="row-head"><h3>' + esc(it.name) + '</h3></div>';
         html += '<p>' + esc(it.desc) + '</p>';
         html += '<div class="row-foot"><span class="price">' + fmt(it.price) + '</span>' +
-                '<button class="btn-add-sm" type="button" data-open="' + it.id + '">Adicionar</button></div>';
+                '<button class="btn-add-sm" type="button" ' + (it.cat === "bebidas" ? 'data-add="' + it.id + '"' : 'data-open="' + it.id + '"') + '>Adicionar</button></div>';
         html += '</div></article>';
       }
     });
@@ -658,10 +659,21 @@ function renderMenu() {
       openModal(btn.getAttribute("data-open"));
     });
   });
+  // Bebidas são produtos fechados e objetivos: entram direto no pedido, sem modal.
+  menu.querySelectorAll("[data-add]").forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var item = ITEMS.find(function (i) { return i.id === btn.getAttribute("data-add"); });
+      if (item) {
+        addCartEntry(item, { doneness: null, extras: [], removals: [], allergies: [], combo: false, notes: "", qty: 1 });
+        renderCart();
+      }
+    });
+  });
   // Clicar em qualquer outro lugar do card abre a tela de detalhes.
   menu.querySelectorAll("article[data-id]").forEach(function (card) {
     card.addEventListener("click", function (e) {
-      if (e.target.closest("[data-open]")) return;
+      if (e.target.closest("[data-open],[data-add]")) return;
       openDetails(card.getAttribute("data-id"));
     });
   });
@@ -703,8 +715,10 @@ function openDetails(itemId) {
   html += '<div class="detail-row"><span>Tempo de preparo</span><span>' + esc(item.prep) + '</span></div>';
   html += '<div class="detail-row"><span>Alérgenos</span><span>' + esc(item.allergens) + '</span></div>';
   html += '</div>';
-  html += '<div class="details-actions">' +
-          '<button class="btn-confirm" id="details-customize" type="button" style="margin-top:0">Personalizar e adicionar</button>';
+  html += '<div class="details-actions">';
+  if (item.cat !== "bebidas") {
+    html += '<button class="btn-confirm" id="details-customize" type="button" style="margin-top:0">Personalizar e adicionar</button>';
+  }
   if (!item.hasDoneness) {
     html += '<button class="btn-secondary" id="details-direct" type="button">Adicionar direto · ' + fmt(item.price) + '</button>';
   }
@@ -715,11 +729,14 @@ function openDetails(itemId) {
   document.body.style.overflow = "hidden";
 
   $("details-close").addEventListener("click", closeDetails);
-  $("details-customize").addEventListener("click", function () {
-    var id = detailsItem.id;
-    closeDetails();
-    openModal(id);
-  });
+  var customizeBtn = $("details-customize");
+  if (customizeBtn) {
+    customizeBtn.addEventListener("click", function () {
+      var id = detailsItem.id;
+      closeDetails();
+      openModal(id);
+    });
+  }
   var directBtn = $("details-direct");
   if (directBtn) {
     directBtn.addEventListener("click", function () {
