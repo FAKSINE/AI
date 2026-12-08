@@ -1,10 +1,10 @@
-# Cardápio Digital — Modelo base (v6.1)
+# Cardápio Digital — Modelo base (v6.2)
 
 Modelo de cardápio digital para hamburgueria, pronto para adaptar para cada cliente.
 
 **Site ao vivo:** https://faksine.github.io/sites-e-cardapios-digitais/
 
-**Versão:** v6.1 (a que está no ar). A hamburgueria do exemplo é fictícia ("Smash do Bairro", Guarulhos — SP).
+**Versão:** v6.2 (a que está no ar). A hamburgueria do exemplo é fictícia ("Smash do Bairro", Guarulhos — SP).
 
 ## O que tem neste repositório
 
@@ -13,7 +13,7 @@ Modelo de cardápio digital para hamburgueria, pronto para adaptar para cada cli
 
 ## Como o cardápio funciona
 
-O cliente abre o link (ou QR Code), escolhe os pratos, marca o ponto da carne e os adicionais, e manda o pedido pronto no WhatsApp da loja, sem baixar aplicativo. A taxa de entrega e o prazo aparecem antes de fechar o pedido. Tem também a política de privacidade (LGPD) e as opções de alergênicos.
+O cliente abre o link (ou QR Code), escolhe os pratos, marca o ponto da carne e os adicionais, e manda o pedido pronto no WhatsApp da loja, sem baixar aplicativo. A taxa de entrega e o prazo aparecem antes de fechar o pedido. As bebidas têm escolha de sabor direto no cardápio. Tem também a política de privacidade (LGPD) e as opções de alergênicos.
 
 ## Como trocar os dados da loja
 
@@ -36,7 +36,7 @@ Troque `5511999999999` pelo número real, com DDI + DDD e só números (ex.: 551
 
 `fee` é a taxa em centavos (500 = R$ 5,00), `timeMin` e `timeMax` são o prazo em minutos e `area` é a cidade.
 
-**Razão social e CNPJ** — procure por `[Razão social da loja], CNPJ [00.000.000/0000-00]` dentro da política de privacidade e troque pelos dados reais da loja.
+**Razão social e CNPJ** — procure por `Smash do Bairro Lanches Ltda. (empresa fictícia, só para demonstração deste modelo), CNPJ 00.000.000/0001-00 (fictício)` dentro da política de privacidade e troque pelos dados reais da loja.
 
 ## Como trocar as fotos (atenção)
 
