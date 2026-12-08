@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Modelo v6.2.1 — acabamento: foto grande no topo da tela de detalhes (sem faixa escura acima) e folga inferior na folha do carrinho. Base: v6.2. -->
+<!-- Modelo v6.2.2 — acabamento: fotos dos cards e da tela de detalhes sem corte (object-fit: contain mostra a foto 3:4 inteira). Base: v6.2.1. -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -73,7 +73,7 @@
   /* ---------- Cards com foto ---------- */
   .card{background:#1c1611;border:1px solid #2a211a;border-radius:14px;overflow:hidden;margin-bottom:16px;cursor:pointer}
   .thumb{width:100%;aspect-ratio:1/1;background:#2a211a;overflow:hidden}
-  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb img{width:100%;height:100%;object-fit:contain;display:block}
   .tag-inline{
     display:inline-block;background:#e8a33d;color:#161210;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;
     padding:4px 9px;border-radius:4px;margin-bottom:8px;
@@ -213,7 +213,7 @@
     border-radius:18px 18px 0 0;
   }
   .details-photo{background:#2a211a;aspect-ratio:1/1}
-  .details-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .details-photo img{width:100%;height:100%;object-fit:contain;display:block}
   .details-body{padding:20px 20px 8px}
   .details-head{display:flex;align-items:baseline;gap:10px}
   .details-head h3{font-size:22px;font-weight:800;line-height:1.25}
