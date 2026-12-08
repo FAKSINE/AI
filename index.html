@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Modelo v6.2 — correções da revisão 08/12/2026 (16 itens): fotos dos smash em 1:1 sem cortar o prato, barra do carrinho sem cobrir conteúdo, privacidade com dados fictícios, sabores nas bebidas, vidro consistente, retirada completa. Base: v6.1. -->
+<!-- Modelo v6.2.1 — acabamento: foto grande no topo da tela de detalhes (sem faixa escura acima) e folga inferior na folha do carrinho. Base: v6.2. -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -234,8 +234,8 @@
     width:100%;background:transparent;color:#e8a33d;border:1px solid #e8a33d;border-radius:10px;
     font-size:15px;font-weight:800;padding:14px;cursor:pointer;
   }
-  .details-close-row{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;padding:10px 12px;background:rgba(28,22,17,.88);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%)}
-  .details-close-row .sheet-close{margin-left:0}
+  .details-close-row{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;padding:10px 12px;background:transparent;margin-bottom:-64px;pointer-events:none}
+  .details-close-row .sheet-close{margin-left:0;pointer-events:auto;background:rgba(0,0,0,.45);border-radius:50%;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;display:flex;align-items:center;justify-content:center}
 
   /* ---------- Drawer do carrinho ---------- */
   .drawer{
@@ -248,7 +248,7 @@
     background:rgba(28,22,17,.85);
     -webkit-backdrop-filter:blur(22px) saturate(150%);
     backdrop-filter:blur(22px) saturate(150%);
-    border-radius:18px 18px 0 0;padding:8px 20px 24px;
+    border-radius:18px 18px 0 0;padding:8px 20px 120px;
   }
   .drawer-sheet h3{font-size:19px;font-weight:800;margin:6px 0 4px}
   .drawer-sheet .sub{font-size:13px;color:#b3a393;margin-bottom:14px}
