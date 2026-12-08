@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Modelo v6.2.2 — acabamento: fotos dos cards e da tela de detalhes sem corte (object-fit: contain mostra a foto 3:4 inteira). Base: v6.2.1. -->
+<!-- Modelo v6.2.3 — design: moldura 3:4 na proporção nativa da foto, tela cheia sem lateral marrom. Base: v6.2.2. -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -72,8 +72,8 @@
 
   /* ---------- Cards com foto ---------- */
   .card{background:#1c1611;border:1px solid #2a211a;border-radius:14px;overflow:hidden;margin-bottom:16px;cursor:pointer}
-  .thumb{width:100%;aspect-ratio:1/1;background:#2a211a;overflow:hidden}
-  .thumb img{width:100%;height:100%;object-fit:contain;display:block}
+  .thumb{width:100%;aspect-ratio:3/4;background:#2a211a;overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
   .tag-inline{
     display:inline-block;background:#e8a33d;color:#161210;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;
     padding:4px 9px;border-radius:4px;margin-bottom:8px;
@@ -212,8 +212,8 @@
     backdrop-filter:blur(22px) saturate(150%);
     border-radius:18px 18px 0 0;
   }
-  .details-photo{background:#2a211a;aspect-ratio:1/1}
-  .details-photo img{width:100%;height:100%;object-fit:contain;display:block}
+  .details-photo{background:#2a211a;aspect-ratio:3/4}
+  .details-photo img{width:100%;height:100%;object-fit:cover;display:block}
   .details-body{padding:20px 20px 8px}
   .details-head{display:flex;align-items:baseline;gap:10px}
   .details-head h3{font-size:22px;font-weight:800;line-height:1.25}
@@ -785,6 +785,7 @@ function openDetails(itemId) {
   $("details-sheet").innerHTML = html;
   $("details-overlay").classList.add("open");
   document.body.style.overflow = "hidden";
+  $("details-sheet").scrollTop = 0; /* v6.2.3: ao reabrir os detalhes de outro prato, a folha voltava com a rolagem anterior e a foto parecia cortada — tem que ser depois de abrir, senão o display:none ignora o scrollTop */
 
   $("details-close").addEventListener("click", closeDetails);
   var detailsFlavor = item.flavors ? item.flavors[0] : null;

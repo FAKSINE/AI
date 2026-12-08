@@ -1,10 +1,10 @@
-# Cardápio Digital — Modelo base (v6.2.2)
+# Cardápio Digital — Modelo base (v6.2.3)
 
 Modelo de cardápio digital para hamburgueria, pronto para adaptar para cada cliente.
 
 **Site ao vivo:** https://faksine.github.io/sites-e-cardapios-digitais/
 
-**Versão:** v6.2.2 (a que está no ar). A hamburgueria do exemplo é fictícia ("Smash do Bairro", Guarulhos — SP).
+**Versão:** v6.2.3 (a que está no ar). A hamburgueria do exemplo é fictícia ("Smash do Bairro", Guarulhos — SP).
 
 ## O que tem neste repositório
 
