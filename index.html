@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- Vertex Digital · Template v7.0.0 · smash-do-bairro · Smash do Bairro · 08/12/2026 19:54 -03 · cb738663 -->
-<!-- Template V7 — Vertex Digital. Base: modelo v6.2.3 (congelado). Os dados do estabelecimento vêm de config.json, injetados pelo build no bloco #store-config. Não edite dados de cliente neste arquivo. -->
+<!-- FAKSINE · Template v7.1.2 · smash-do-bairro · Smash do Bairro · 09/12/2026 08:47 -03 · cb738663 -->
+<!-- Template V7 — FAKSINE. Base: modelo v6.2.3 (congelado). Os dados do estabelecimento vêm de config.json, injetados pelo build no bloco #store-config. Não edite dados de cliente neste arquivo. -->
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -17,10 +17,12 @@
   :root{
     --bg:#100d0a; --bg-rgb:16,13,10;
     --surface:#1c1611; --surface-rgb:28,22,17;
+    --glass-rgb:28,22,17;
     --border:#2a211a;
     --text:#f4ede1; --text-2:#cfc4b4;
     --muted:#b3a393; --faint:#8a7d6e;
-    --accent:#e8a33d; --on-accent:#161210;
+    --accent:#e8a33d; --accent-rgb:232,163,61; --on-accent:#161210;
+    --accent-light:#f0c078; --accent-lighter:#f7ddb0;
     --line:#4a3d2e; --danger:#c0392b; --success:#3fae62; --whats:#1e7a46;
     --border-strong:#3a2f24; --error:#ff8a75;
   }
@@ -52,7 +54,7 @@
   /* ---------- Busca ---------- */
   .searchbar{padding:16px 20px 4px}
   .searchbar input{
-    width:100%;background:rgba(var(--surface-rgb),.72);
+    width:100%;background:rgba(var(--glass-rgb),.72);
     -webkit-backdrop-filter:blur(12px) saturate(140%);
     backdrop-filter:blur(12px) saturate(140%);
     border:1px solid rgba(255,255,255,.10);border-radius:10px;color:var(--text);
@@ -64,7 +66,7 @@
   /* ---------- Navegação ---------- */
   nav{
     position:sticky;top:0;z-index:15;
-    background:rgba(var(--surface-rgb),.82);
+    background:rgba(var(--glass-rgb),.82);
     -webkit-backdrop-filter:blur(20px) saturate(150%);
     backdrop-filter:blur(20px) saturate(150%);
     border-bottom:1px solid rgba(255,255,255,.10);
@@ -138,7 +140,7 @@
   .cart-bar{
     position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:30;
     width:min(560px,calc(100% - 32px));
-    display:none;background:rgba(var(--surface-rgb),.85);
+    display:none;background:rgba(var(--glass-rgb),.85);
     -webkit-backdrop-filter:blur(22px) saturate(160%);
     backdrop-filter:blur(22px) saturate(160%);
     color:var(--text);border:1px solid rgba(255,255,255,.16);border-radius:12px;
@@ -160,13 +162,13 @@
   .overlay.open{display:flex}
   .sheet{
     width:100%;max-width:600px;max-height:88vh;overflow-y:auto;
-    background:rgba(var(--surface-rgb),.85);
+    background:rgba(var(--glass-rgb),.85);
     -webkit-backdrop-filter:blur(22px) saturate(150%);
     backdrop-filter:blur(22px) saturate(150%);
     border-radius:18px 18px 0 0;padding:8px 20px 20px;
   }
   .sheet-grip{width:44px;height:4px;background:var(--line);border-radius:99px;margin:8px auto 14px}
-  .sheet-head{display:flex;gap:14px;align-items:flex-start;position:sticky;top:0;z-index:2;background:rgba(var(--surface-rgb),.88);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);margin:0 -20px;padding:12px 20px 10px}
+  .sheet-head{display:flex;gap:14px;align-items:flex-start;position:sticky;top:0;z-index:2;background:rgba(var(--glass-rgb),.88);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);margin:0 -20px;padding:12px 20px 10px}
   .sheet-head .row-thumb{flex-basis:96px;width:96px;height:96px}
   .sheet-head h3{font-size:18px;font-weight:800;line-height:1.3}
   .sheet-head p{font-size:13px;color:var(--muted);margin-top:3px}
@@ -225,7 +227,7 @@
   /* ---------- Tela de detalhes do item ---------- */
   .details-sheet{
     width:100%;max-width:600px;max-height:92vh;overflow-y:auto;
-    background:rgba(var(--surface-rgb),.85);
+    background:rgba(var(--glass-rgb),.85);
     -webkit-backdrop-filter:blur(22px) saturate(150%);
     backdrop-filter:blur(22px) saturate(150%);
     border-radius:18px 18px 0 0;
@@ -244,7 +246,7 @@
   .detail-row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
   .detail-row span:first-child{color:var(--muted);flex:0 0 auto}
   .detail-row span:last-child{text-align:right;font-weight:600}
-  .details-actions{position:sticky;bottom:0;background:rgba(var(--surface-rgb),.88);
+  .details-actions{position:sticky;bottom:0;background:rgba(var(--glass-rgb),.88);
     -webkit-backdrop-filter:blur(20px) saturate(150%);
     backdrop-filter:blur(20px) saturate(150%);
     padding:14px 20px 20px;display:flex;flex-direction:column;gap:10px;border-top:1px solid rgba(255,255,255,.09);margin-top:20px}
@@ -263,7 +265,7 @@
   .drawer.open{display:flex}
   .drawer-sheet{
     width:100%;max-width:600px;max-height:92vh;overflow-y:auto;
-    background:rgba(var(--surface-rgb),.85);
+    background:rgba(var(--glass-rgb),.85);
     -webkit-backdrop-filter:blur(22px) saturate(150%);
     backdrop-filter:blur(22px) saturate(150%);
     border-radius:18px 18px 0 0;padding:8px 20px 120px;
@@ -285,7 +287,7 @@
   .ci-remove{margin-left:auto;background:none;border:0;color:var(--danger);font-size:13px;font-weight:700;cursor:pointer}
   .fulfill{display:flex;gap:8px;margin-top:20px}
   .fulfill .pill{flex:1;text-align:center;padding:12px 6px;font-size:13px;white-space:nowrap}
-  .drawer-head,.privacy-head{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;background:rgba(var(--surface-rgb),.88);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);margin:0 -20px;padding:12px 20px 8px}
+  .drawer-head,.privacy-head{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;background:rgba(var(--glass-rgb),.88);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);margin:0 -20px;padding:12px 20px 8px}
   .field{margin-top:14px}
   .field label{font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
   .field input{
@@ -314,6 +316,24 @@
   .toast.show{opacity:1;transform:translate(-50%,0)}
   #privacy-overlay{z-index:50}
 
+  /* ---------- Vidro forte (theme.glass = "strong", Etapa 8) ----------
+     Blur/saturate maiores, vidro com a cor de theme.glassTint e gradiente
+     de acento no cabeçalho. Só ativa quando o tema pede; o padrão
+     ("standard") mantém o visual da v6.2.3. */
+  .glass-strong .brand{background:radial-gradient(ellipse 100% 90% at 50% 0%,rgba(var(--accent-rgb),.28),rgba(var(--accent-rgb),0) 62%),var(--surface);border-bottom-color:rgba(var(--accent-rgb),.25)}
+  .glass-strong .brand h1{background:linear-gradient(90deg,var(--accent-lighter),var(--accent) 55%,var(--accent-light));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .glass-strong nav{background:rgba(var(--bg-rgb),.72);border-bottom-color:rgba(var(--accent-rgb),.25);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%)}
+  .glass-strong .searchbar input{-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%)}
+  .glass-strong .sheet,.glass-strong .drawer-sheet,.glass-strong .details-sheet{background:rgba(var(--glass-rgb),.92);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%)}
+  .glass-strong .sheet-head,.glass-strong .drawer-head,.glass-strong .privacy-head{background:rgba(var(--glass-rgb),.92)}
+  .glass-strong .details-actions{background:rgba(var(--glass-rgb),.78);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%)}
+  .glass-strong .cart-bar{background:rgba(var(--glass-rgb),.60);border-color:rgba(var(--accent-rgb),.35);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);box-shadow:0 10px 36px rgba(var(--accent-rgb),.22),0 8px 24px rgba(0,0,0,.45)}
+  .glass-strong .delivery-strip{background:rgba(var(--glass-rgb),.72);border-color:rgba(var(--accent-rgb),.30)}
+
+  /* ---------- Itens em linha sem foto (modo appointment, C2) ---------- */
+  .row-mark{flex:0 0 4px;width:4px;align-self:stretch;border-radius:99px;background:var(--accent)}
+  .row-duration{font-size:12px;color:var(--faint);margin-top:6px}
+
   /* Reserva sem desfoque: aparelhos antigos veem fundo sólido, sem perder leitura. */
   @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
     nav{background:var(--bg);border-bottom-color:var(--border)}
@@ -322,7 +342,7 @@
     .sheet,.drawer-sheet,.details-sheet{background:var(--surface)}
     .details-actions{background:var(--surface)}
   }
-  .delivery-strip{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 20px 0;padding:12px 14px;background:rgba(var(--surface-rgb),.72);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);border:1px solid rgba(255,255,255,.10);border-radius:10px;font-size:13px;color:var(--text-2)}
+  .delivery-strip{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 20px 0;padding:12px 14px;background:rgba(var(--glass-rgb),.72);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);border:1px solid rgba(255,255,255,.10);border-radius:10px;font-size:13px;color:var(--text-2)}
   .delivery-strip b{color:var(--accent)}
   .drawer-note{font-size:12px;color:var(--faint);line-height:1.6;margin-top:12px;text-align:center}
   .linklike{background:none;border:0;color:var(--accent);font-size:inherit;font-family:inherit;text-decoration:underline;cursor:pointer;padding:0}
@@ -349,7 +369,7 @@
     <img class="brand-logo" id="brand-logo" alt="" hidden>
     <p class="eyebrow" id="brand-segment"></p>
     <h1 id="brand-name"></h1>
-    <p class="meta"><strong id="brand-city"></strong><br><span id="brand-hours"></span> · Delivery e retirada</p>
+    <p class="meta"><strong id="brand-city"></strong><br><span id="brand-hours"></span><span id="brand-mode-suffix"> · Delivery e retirada</span></p>
     <span class="status" id="status-pill"><span class="dot"></span><span id="status-text">Aberto agora</span></span>
   </header>
 
@@ -369,21 +389,21 @@
   <main id="menu"></main>
   <p class="empty-msg" id="empty-msg">Nenhum prato encontrado para essa busca.</p>
 
-  <aside class="info" aria-label="Informações do pedido">
-    <h2>Como pedir</h2>
+  <aside class="info" aria-label="Informações do pedido" id="info-box">
+    <h2 id="info-title">Como pedir</h2>
     <p id="how-to-order"></p>
-    <p><strong>Retirada:</strong> <span id="info-pickup"></span><br><strong>Delivery:</strong> <span id="info-hours"></span></p>
-    <p><strong>Entrega:</strong> <span id="info-delivery"></span><br><strong>Pagamento:</strong> <span id="info-payments"></span></p>
+    <p id="info-line-1"><strong>Retirada:</strong> <span id="info-pickup"></span><br><strong>Delivery:</strong> <span id="info-hours"></span></p>
+    <p id="info-line-2"><strong>Entrega:</strong> <span id="info-delivery"></span><br><strong>Pagamento:</strong> <span id="info-payments"></span></p>
   </aside>
 
   <footer>
     <p><button class="linklike" id="privacy-link-footer" type="button">Política de Privacidade</button></p>
-    <p id="version-stamp">Vertex Digital · Template v7.0.0 · smash-do-bairro · Smash do Bairro · 08/12/2026 19:54 -03 · cb738663</p>
+    <p id="version-stamp">FAKSINE · Template v7.1.2 · smash-do-bairro · Smash do Bairro · 09/12/2026 08:47 -03 · cb738663</p>
   </footer>
 </div>
 
 <button class="cart-bar" id="cart-bar" type="button">
-  <span>Ver pedido <span class="count" id="cart-count">0</span></span>
+  <span><span id="cart-bar-label">Ver pedido</span> <span class="count" id="cart-count">0</span></span>
   <span class="cart-bar-total"><span id="cart-total">R$ 0,00</span><small id="cart-fee-note"></small></span>
 </button>
 
@@ -427,8 +447,8 @@
     <div class="sheet-grip"></div>
     <div class="drawer-head">
       <div>
-        <h3>Seu pedido</h3>
-        <p class="sub">Confira os itens antes de enviar pelo WhatsApp.</p>
+        <h3 id="drawer-title">Seu pedido</h3>
+        <p class="sub" id="drawer-sub">Confira os itens antes de enviar pelo WhatsApp.</p>
       </div>
       <button class="sheet-close" id="cart-close" type="button" aria-label="Fechar" style="margin-left:auto">×</button>
     </div>
@@ -439,11 +459,11 @@
     </div>
     <div id="cart-items"></div>
     <div id="cart-form">
-      <div class="fulfill" role="group" aria-label="Entrega ou retirada">
+      <div class="fulfill" role="group" aria-label="Entrega ou retirada" id="fulfill-group">
         <button class="pill selected" id="opt-delivery" type="button">Entrega</button>
         <button class="pill" id="opt-pickup" type="button">Retirada</button>
       </div>
-      <div class="field">
+      <div class="field" id="payment-field">
         <label>Pagamento</label>
         <div class="fulfill" role="group" aria-label="Pagamento" style="margin-top:0">
           <button class="pill selected" id="pay-pix" type="button">Pix</button>
@@ -455,13 +475,13 @@
         <label for="customer-address">Endereço de entrega</label>
         <input type="text" id="customer-address" placeholder="Rua, número, bairro e referência" autocomplete="street-address">
       </div>
-      <div class="field">
+      <div class="field" id="name-field">
         <label for="customer-name">Seu nome</label>
         <input type="text" id="customer-name" placeholder="Como devemos te chamar?" autocomplete="name">
       </div>
-      <div class="totals">
+      <div class="totals" id="totals-block">
         <div class="line"><span>Subtotal</span><span id="cart-subtotal">R$ 0,00</span></div>
-        <div class="line"><span>Taxa de entrega</span><span id="cart-fee">—</span></div>
+        <div class="line" id="cart-fee-line"><span>Taxa de entrega</span><span id="cart-fee">—</span></div>
         <div class="line" id="cart-time-line"><span>Tempo estimado</span><span id="cart-time">—</span></div>
         <div class="line total"><span>Total</span><span id="cart-total-2">R$ 0,00</span></div>
       </div>
@@ -482,19 +502,19 @@
       <button class="sheet-close" id="privacy-close" type="button" aria-label="Fechar" style="margin-left:auto">×</button>
     </div>
     <div class="privacy-body">
-      <p><b>Quem somos.</b> <span id="privacy-company"></span>, CNPJ <span id="privacy-cnpj"></span>, é a controladora dos seus dados neste cardápio. Contato para assuntos de privacidade: WhatsApp da loja ou <span id="privacy-email"></span>.</p>
+      <p><b>Quem somos.</b> <span id="privacy-company"></span>, CNPJ <span id="privacy-cnpj"></span>, é a controladora dos seus dados <span id="privacy-context">neste cardápio</span>. Contato para assuntos de privacidade: <span id="privacy-contact">WhatsApp da loja</span> ou <span id="privacy-email"></span>.</p>
       <h4>Quais dados coletamos</h4>
-      <p>Nome, telefone, endereço e complemento, observações do pedido e forma de pagamento. Se você informar uma alergia ou restrição alimentar, tratamos como dado sensível de saúde: usamos só para preparar aquele pedido e não guardamos como etiqueta, lista ou segmento de campanha.</p>
+      <p id="privacy-collect">Nome, telefone, endereço e complemento, observações do pedido e forma de pagamento. Se você informar uma alergia ou restrição alimentar, tratamos como dado sensível de saúde: usamos só para preparar aquele pedido e não guardamos como etiqueta, lista ou segmento de campanha.</p>
       <h4>Para que usamos</h4>
-      <p>Preparar e entregar o pedido e confirmar o pedido e a entrega no WhatsApp (execução do contrato). Emitir nota fiscal quando pedida (obrigação legal). Enviar ofertas só para quem marcou que quer receber (consentimento — você pode pedir para parar a qualquer momento, respondendo SAIR).</p>
+      <p id="privacy-purpose">Preparar e entregar o pedido e confirmar o pedido e a entrega no WhatsApp (execução do contrato). Emitir nota fiscal quando pedida (obrigação legal). Enviar ofertas só para quem marcou que quer receber (consentimento — você pode pedir para parar a qualquer momento, respondendo SAIR).</p>
       <h4>Com quem compartilhamos</h4>
-      <p>WhatsApp/Meta (envio do pedido); o entregador, que recebe endereço e telefone só durante a entrega; a hospedagem deste site; e o contador, para as notas fiscais. Não vendemos seus dados.</p>
+      <p id="privacy-share">WhatsApp/Meta (envio do pedido); o entregador, que recebe endereço e telefone só durante a entrega; a hospedagem deste site; e o contador, para as notas fiscais. Não vendemos seus dados.</p>
       <h4>Por quanto tempo guardamos</h4>
-      <p>Os dados do pedido ficam enquanto você for cliente ativo. Notas fiscais ficam pelo prazo que a lei exige. Cópias soltas em planilhas ou papéis são eliminadas.</p>
+      <p id="privacy-retention">Os dados do pedido ficam enquanto você for cliente ativo. Notas fiscais ficam pelo prazo que a lei exige. Cópias soltas em planilhas ou papéis são eliminadas.</p>
       <h4>Seus direitos (art. 18 da LGPD)</h4>
-      <p>Você pode confirmar, acessar, corrigir e pedir a exclusão dos seus dados, e revogar o consentimento para ofertas — pelo WhatsApp da loja ou pelo e-mail acima.</p>
+      <p id="privacy-rights">Você pode confirmar, acessar, corrigir e pedir a exclusão dos seus dados, e revogar o consentimento para ofertas — pelo WhatsApp da loja ou pelo e-mail acima.</p>
       <h4>Cookies</h4>
-      <p>Este cardápio não usa cookies de rastreamento nem publicidade. Se um dia entrar Analytics ou pixel, pediremos a sua permissão antes.</p>
+      <p id="privacy-cookies">Este cardápio não usa cookies de rastreamento nem publicidade. Se um dia entrar Analytics ou pixel, pediremos a sua permissão antes.</p>
       <p>Última atualização: <span id="privacy-updated"></span>.</p>
       <button class="btn-secondary" id="privacy-close-bottom" type="button" style="margin-top:20px">Fechar</button>
     </div>
@@ -548,6 +568,25 @@ function hexToRgb(hex) {
   var n = parseInt(m[1], 16);
   return ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255);
 }
+/* Mistura uma cor hex com branco (amount 0..1) — usada para as variações
+   claras do acento no gradiente do cabeçalho forte. */
+function mixWhite(hex, amount) {
+  var rgb = hexToRgb(hex);
+  if (!rgb) return hex;
+  var parts = rgb.split(",").map(function (v) {
+    var n = Math.round(parseInt(v, 10) + (255 - parseInt(v, 10)) * amount);
+    var h = n.toString(16);
+    return h.length === 1 ? "0" + h : h;
+  });
+  return "#" + parts.join("");
+}
+
+/* ---------- Modo: "menu" (cardápio/pedido/entrega) ou "appointment"
+   (serviços com agendamento de data e horário). Ausente = "menu". ---------- */
+var MODE = CONFIG.mode || "menu";
+var IS_APPOINTMENT = MODE === "appointment";
+var BOOKING = CONFIG.booking || null;
+var SLOTS = (BOOKING && BOOKING.slots) ? BOOKING.slots.slice() : [];
 
 /* Aplica o tema do config sobre as variáveis CSS (:root traz os valores do demo). */
 (function applyTheme() {
@@ -561,6 +600,17 @@ function hexToRgb(hex) {
     var rgb = hexToRgb(t[key]);
     if (rgb) root.style.setProperty("--" + key + "-rgb", rgb);
   });
+  /* Vidro (Etapa 8): --glass-rgb vem de theme.glassTint ou da superfície;
+     --accent-rgb e as variações claras alimentam o cabeçalho forte. */
+  var glassRgb = hexToRgb(t.glassTint) || hexToRgb(t.surface);
+  if (glassRgb) root.style.setProperty("--glass-rgb", glassRgb);
+  var accentRgb = hexToRgb(t.accent);
+  if (accentRgb) {
+    root.style.setProperty("--accent-rgb", accentRgb);
+    root.style.setProperty("--accent-light", mixWhite(t.accent, 0.35));
+    root.style.setProperty("--accent-lighter", mixWhite(t.accent, 0.65));
+  }
+  if (t.glass === "strong") document.body.classList.add("glass-strong");
 })();
 
 /* ---------- Formatação de horários e listas (a partir de CONFIG.hours) ---------- */
@@ -594,6 +644,25 @@ function hoursLabel(hours) {
     return dayText + ", das " + fmtHour(g.sched[0]) + " às " + fmtHour(g.sched[1]);
   }).join(" · ");
 }
+/* Resumo curto dos dias abertos, ex.: "Seg–sáb 9h–19h" (faixa do v2). */
+var DAY_SHORT = { dom: "Dom", seg: "Seg", ter: "Ter", qua: "Qua", qui: "Qui", sex: "Sex", sab: "Sáb" };
+function hoursShortLabel(hours) {
+  var groups = [];
+  DAY_ORDER.forEach(function (key) {
+    var sched = hours[key];
+    if (!sched) return; // dia fechado: fora do resumo
+    var sig = sched[0] + "-" + sched[1];
+    var last = groups[groups.length - 1];
+    if (last && last.sig === sig) last.days.push(key);
+    else groups.push({ sig: sig, sched: sched, days: [key] });
+  });
+  if (!groups.length) return "Fechado";
+  return groups.map(function (g) {
+    var dayText = g.days.length === 1 ? DAY_SHORT[g.days[0]]
+      : DAY_SHORT[g.days[0]] + "–" + DAY_SHORT[g.days[g.days.length - 1]].toLowerCase();
+    return dayText + " " + fmtHour(g.sched[0]) + "–" + fmtHour(g.sched[1]);
+  }).join(" · ");
+}
 /* Junta itens: primeiro como está, demais em minúsculas; último ligado por lastJoin. */
 function joinWords(list, lastJoin) {
   var items = list.map(function (s, i) { return i === 0 ? s : String(s).toLowerCase(); });
@@ -609,7 +678,7 @@ function capFirst(s) {
 
 /* Preenche os textos de identidade a partir de CONFIG (chamado após as utilidades). */
 function hydrateIdentity() {
-  document.title = CONFIG.name + " — Cardápio";
+  document.title = CONFIG.name + (IS_APPOINTMENT ? " — Serviços e agendamento" : " — Cardápio");
   var meta = document.querySelector('meta[name="description"]');
   if (meta) meta.setAttribute("content", CONFIG.description);
   $("brand-segment").textContent = CONFIG.segment;
@@ -617,6 +686,7 @@ function hydrateIdentity() {
   $("brand-city").textContent = CONFIG.city;
   var label = hoursLabel(CONFIG.hours);
   $("brand-hours").textContent = label;
+  $("brand-mode-suffix").textContent = IS_APPOINTMENT ? " · Atendimento com hora marcada" : " · Delivery e retirada";
   var logo = $("brand-logo");
   if (CONFIG.logo) {
     logo.src = CONFIG.logo;
@@ -637,17 +707,58 @@ function hydrateIdentity() {
   var ogImg = CONFIG.shareImage || CONFIG.logo || (heroItem ? heroItem.img : null);
   var ogImage = $("og-image");
   if (ogImg && ogImage) ogImage.setAttribute("content", ogImg);
-  var strip = $("delivery-strip-main");
-  strip.innerHTML = "<b>" + feeLabel() + "</b> · " + DELIVERY.timeMin + "–" + DELIVERY.timeMax + " min · " + esc(DELIVERY.area);
-  $("delivery-strip-pay").textContent = joinWords(CONFIG.payments, "e");
-  $("info-pickup").textContent = CONFIG.address ? CONFIG.address + " — " + CONFIG.city : CONFIG.city;
-  $("info-hours").textContent = lowerFirst(label);
-  $("info-delivery").textContent = feeLabel() + " · " + DELIVERY.timeMin + "–" + DELIVERY.timeMax + " min · " + DELIVERY.area;
-  var payText = CONFIG.payments.map(function (p) { return p === "Cartão" ? "cartão na entrega" : p.toLowerCase(); });
-  $("info-payments").textContent = capFirst(payText.slice(0, -1).join(", ") + (payText.length > 1 ? " ou " : "") + payText[payText.length - 1]);
-  /* "Como pedir": texto do config ou genérico (sem menção a produto específico). */
+  /* Busca, navegação e drawer: vocabulário por modo (C1, C8). */
+  var search = $("search");
+  search.setAttribute("placeholder", IS_APPOINTMENT ? "Buscar serviço" : "Buscar no cardápio");
+  search.setAttribute("aria-label", IS_APPOINTMENT ? "Buscar serviço" : "Buscar no cardápio");
+  $("empty-msg").textContent = IS_APPOINTMENT ? "Nenhum serviço encontrado para essa busca." : "Nenhum prato encontrado para essa busca.";
+  $("cat-nav").setAttribute("aria-label", IS_APPOINTMENT ? "Categorias de serviços" : "Categorias do cardápio");
+  $("cart-drawer").setAttribute("aria-label", IS_APPOINTMENT ? "Seu agendamento" : "Seu pedido");
+  $("cart-bar-label").textContent = IS_APPOINTMENT ? "Ver agendamento" : "Ver pedido";
+  $("drawer-title").textContent = IS_APPOINTMENT ? "Seu agendamento" : "Seu pedido";
+  $("drawer-sub").textContent = IS_APPOINTMENT ? "Confira os serviços, a data e o horário antes de enviar pelo WhatsApp." : "Confira os itens antes de enviar pelo WhatsApp.";
+  var steps = document.querySelectorAll("#cart-drawer .step");
+  if (IS_APPOINTMENT && steps.length === 3) {
+    steps[1].innerHTML = "<b>2</b>Data e horário";
+    steps[2].innerHTML = "<b>3</b>Confirmar no WhatsApp";
+  }
+  $("send-order").textContent = IS_APPOINTMENT ? "Agendar pelo WhatsApp" : "Enviar pedido pelo WhatsApp";
+  $("drawer-error").textContent = IS_APPOINTMENT ? "Informe seu nome para agendar." : "Informe seu nome para enviar o pedido.";
+  if (IS_APPOINTMENT) {
+    /* Faixa de atendimento (C5): hora marcada + horários curtos + pagamentos. */
+    var strip = $("delivery-strip-main");
+    strip.innerHTML = "<b>Atendimento com hora marcada</b> · " + esc(hoursShortLabel(CONFIG.hours));
+    $("delivery-strip-pay").textContent = joinWords(CONFIG.payments, "e");
+    /* Caixa de informações (C5): Endereço, Horário, Pagamento e Cancelamento. */
+    $("info-box").setAttribute("aria-label", "Informações do agendamento");
+    $("info-title").textContent = "Como agendar";
+    var addrText = CONFIG.address ? CONFIG.address + " — " + CONFIG.city : CONFIG.city;
+    var payList = CONFIG.payments.map(function (p) { return p.toLowerCase(); });
+    var payText = payList.length > 1 ? payList.slice(0, -1).join(", ") + " ou " + payList[payList.length - 1] : (payList[0] || "");
+    $("info-line-1").innerHTML = "<strong>Endereço:</strong> " + esc(addrText) + "<br><strong>Horário:</strong> " + esc(lowerFirst(label));
+    $("info-line-2").innerHTML = "<strong>Pagamento:</strong> " + esc(capFirst(payText)) + " — na hora do atendimento.<br><strong>Cancelamento:</strong> " + esc(BOOKING && BOOKING.cancellation ? BOOKING.cancellation : "avise com antecedência pelo WhatsApp.");
+    /* Privacidade de agendamento (C7): sem endereço, entregador ou alergia alimentar. */
+    $("privacy-context").textContent = "neste site";
+    $("privacy-contact").textContent = "WhatsApp do estabelecimento";
+    $("privacy-collect").textContent = "Nome, telefone (WhatsApp), data e horário do agendamento, serviços escolhidos e forma de pagamento.";
+    $("privacy-purpose").textContent = "Confirmar o agendamento e lembrar você do horário pelo WhatsApp (execução do contrato). Enviar ofertas só para quem marcou que quer receber (consentimento — você pode pedir para parar a qualquer momento, respondendo SAIR).";
+    $("privacy-share").textContent = "WhatsApp/Meta (envio do agendamento); a hospedagem deste site; e o contador, quando houver nota fiscal. Não vendemos seus dados.";
+    $("privacy-retention").textContent = "Os dados do agendamento ficam enquanto você for cliente. Cópias soltas em planilhas ou papéis são eliminadas.";
+    $("privacy-rights").textContent = "Você pode confirmar, acessar, corrigir e pedir a exclusão dos seus dados, e revogar o consentimento para ofertas — pelo WhatsApp do estabelecimento ou pelo e-mail acima.";
+    $("privacy-cookies").textContent = "Este site não usa cookies de rastreamento nem publicidade. Se um dia entrar Analytics ou pixel, pediremos a sua permissão antes.";
+  } else {
+    var strip = $("delivery-strip-main");
+    strip.innerHTML = "<b>" + feeLabel() + "</b> · " + DELIVERY.timeMin + "–" + DELIVERY.timeMax + " min · " + esc(DELIVERY.area);
+    $("delivery-strip-pay").textContent = joinWords(CONFIG.payments, "e");
+    $("info-pickup").textContent = CONFIG.address ? CONFIG.address + " — " + CONFIG.city : CONFIG.city;
+    $("info-hours").textContent = lowerFirst(label);
+    $("info-delivery").textContent = feeLabel() + " · " + DELIVERY.timeMin + "–" + DELIVERY.timeMax + " min · " + DELIVERY.area;
+    var payText = CONFIG.payments.map(function (p) { return p === "Cartão" ? "cartão na entrega" : p.toLowerCase(); });
+    $("info-payments").textContent = capFirst(payText.slice(0, -1).join(", ") + (payText.length > 1 ? " ou " : "") + payText[payText.length - 1]);
+  }
+  /* "Como pedir" / "Como agendar": texto do config ou genérico (sem menção a produto específico). */
   var howTo = $("how-to-order");
-  if (howTo) howTo.textContent = (typeof CONFIG.howToOrder === "string" && CONFIG.howToOrder.trim()) ? CONFIG.howToOrder : "Toque em um item para ver os detalhes, personalize como quiser e envie o pedido pronto pelo WhatsApp da casa, como uma comanda.";
+  if (howTo) howTo.textContent = (typeof CONFIG.howToOrder === "string" && CONFIG.howToOrder.trim()) ? CONFIG.howToOrder : (IS_APPOINTMENT ? "Toque em um serviço para ver o que inclui, a duração e os cuidados. Depois toque em Adicionar e escolha a data e o horário. O agendamento vai pronto para o WhatsApp, para confirmar." : "Toque em um item para ver os detalhes, personalize como quiser e envie o pedido pronto pelo WhatsApp da casa, como uma comanda.");
   $("privacy-company").textContent = CONFIG.lgpd.company;
   $("privacy-cnpj").textContent = CONFIG.lgpd.cnpj;
   $("privacy-email").textContent = CONFIG.lgpd.email;
@@ -656,17 +767,21 @@ function hydrateIdentity() {
 
 /* ---------- Dados do estabelecimento (vindos de config.json) ---------- */
 var WHATSAPP_NUMBER = CONFIG.whatsapp;
-var DELIVERY = { fee: CONFIG.delivery.fee, timeMin: CONFIG.delivery.timeMin, timeMax: CONFIG.delivery.timeMax, area: CONFIG.delivery.area };
+/* Sem bloco delivery no modo appointment: taxa/prazo/área zerados (o
+   template nunca os exibe nesse modo). */
+var DELIVERY = CONFIG.delivery ? { fee: CONFIG.delivery.fee, timeMin: CONFIG.delivery.timeMin, timeMax: CONFIG.delivery.timeMax, area: CONFIG.delivery.area } : { fee: 0, timeMin: 0, timeMax: 0, area: "" };
 var PAYMENT_METHODS = CONFIG.payments.slice();
 
 /* ---------- Catálogo (catalog.json injetado pelo build) ---------- */
-var COMBO_PRICE = CATALOG.combo.price;
-var COMBO_LABEL = CATALOG.combo.label;
-var COMBO_DESCRIPTION = CATALOG.combo.description;
-var MAX_EXTRAS = CATALOG.limits.maxExtras;
-var ALLERGENS = CATALOG.allergens.slice();
-var EXTRAS = CATALOG.extras;
-var DONENESS = CATALOG.doneness.slice();
+/* Campos de cardápio são opcionais no modo appointment: valores padrão
+   quando ausentes, para o template não quebrar. */
+var COMBO_PRICE = (CATALOG.combo || {}).price || 0;
+var COMBO_LABEL = (CATALOG.combo || {}).label || "";
+var COMBO_DESCRIPTION = (CATALOG.combo || {}).description || "";
+var MAX_EXTRAS = (CATALOG.limits || {}).maxExtras || 0;
+var ALLERGENS = (CATALOG.allergens || []).slice();
+var EXTRAS = CATALOG.extras || [];
+var DONENESS = (CATALOG.doneness || []).slice();
 var ITEMS = CATALOG.items;
 var CATEGORIES = CATALOG.categories;
 
@@ -683,7 +798,14 @@ function esc(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 function imgTag(item) {
+  if (!item || !item.img) return "";
   return '<img src="' + item.img + '" alt="' + esc(item.name) + '" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">';
+}
+/* Data ISO (AAAA-MM-DD) → DD/MM/AAAA, para a mensagem do WhatsApp. */
+function fmtDate(iso) {
+  if (!iso) return "";
+  var p = iso.split("-");
+  return p[2] + "/" + p[1] + "/" + p[0];
 }
 
 hydrateIdentity();
@@ -773,6 +895,167 @@ function nextOpeningText(hours, date) {
   }
 })();
 
+/* ---------- Agendamento (modo appointment, D1/D4/D6) ----------
+   Data e horário ESCOLHIDOS, no fuso America/Sao_Paulo. O selo
+   aberto/fechado continua valendo para "agora"; o bloqueio do envio
+   valida o horário escolhido, nunca "agora". Data, hora e telefone são
+   dados pessoais de sessão: nunca vão para o localStorage. */
+var selectedTime = null;
+var bookingDateEl = null;
+
+/* Hoje (AAAA-MM-DD) no fuso de São Paulo. */
+function spTodayISO(date) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: SP_TIMEZONE, year: "numeric", month: "2-digit", day: "2-digit" }).format(date || new Date());
+}
+/* "1h" → 60, "1h10" → 70, "30 min" → 30; irreconhecível ou zero → null.
+   Formatos válidos (iguais aos do validador Python, _duration_minutes
+   em catalog.py): "Nh", "NhM" ou "NhMM" (minutos 0–59, com um ou
+   dois algarismos) ou "N min" (N ≥ 1).
+   Nunca assume 0: duração inválida é desconhecida, não zero. */
+function parseDurationMinutes(text) {
+  if (!text) return null;
+  var m = /^\s*(\d+)\s*h(?:\s*([0-5]?\d))?\s*$/.exec(text);
+  if (m) {
+    var total = parseInt(m[1], 10) * 60 + (m[2] ? parseInt(m[2], 10) : 0);
+    return total > 0 ? total : null;
+  }
+  var n = /^\s*(\d+)\s*min\s*$/.exec(text);
+  if (n) {
+    var mins = parseInt(n[1], 10);
+    return mins > 0 ? mins : null;
+  }
+  return null;
+}
+/* Maior duração entre os serviços do agendamento (em minutos).
+   null quando alguma duração é desconhecida/inválida — nesse caso
+   nenhum horário é oferecido (nunca assume 0). */
+function longestBookingMinutes() {
+  var max = 0;
+  var unknown = false;
+  cart.forEach(function (c) {
+    var d = parseDurationMinutes(c.item.duration);
+    if (d === null) unknown = true;
+    else if (d > max) max = d;
+  });
+  return unknown ? null : max;
+}
+/* Dia da semana (chave) de uma data ISO, no fuso de São Paulo (meio-dia
+   em -03:00, para o dia não depender do fuso do dispositivo). */
+function spDayKeyOfISO(iso) {
+  return spDayKey(new Date(iso + "T12:00:00-03:00"));
+}
+/* Um slot é válido para a data escolhida quando: o dia tem atendimento,
+   o início está dentro do horário de funcionamento, o início é futuro
+   (quando a data é hoje) e início + duração do serviço mais longo não
+   passa do fechamento. Retorna null quando válido, ou o motivo. */
+function slotInvalidReason(dateISO, slot) {
+  var todayISO = spTodayISO(new Date());
+  if (dateISO < todayISO) return "past-date";
+  var dayKey = spDayKeyOfISO(dateISO);
+  var sched = CONFIG.hours[dayKey];
+  if (!sched) return "closed-day";
+  var openMin = minutesOf(sched[0]);
+  var closeMin = minutesOf(sched[1]);
+  if (closeMin <= openMin) closeMin += 1440; // virada de meia-noite
+  var slotMin = minutesOf(slot);
+  if (slotMin < openMin || slotMin >= closeMin) return "outside-hours";
+  if (dateISO === todayISO && slotMin <= spMinutes(new Date())) return "past-slot";
+  var longest = longestBookingMinutes();
+  if (longest === null) return "unknown-duration";
+  var endMin = slotMin + longest;
+  if (endMin > closeMin) return "past-closing";
+  return null;
+}
+function slotInvalidTitle(reason) {
+  if (reason === "past-slot") return "Horário já passou";
+  if (reason === "past-closing") return "Termina após o fechamento";
+  if (reason === "closed-day") return "Sem atendimento neste dia";
+  if (reason === "outside-hours") return "Fora do horário de atendimento";
+  if (reason === "past-date") return "Data passada";
+  if (reason === "unknown-duration") return "Duração do serviço desconhecida";
+  return "";
+}
+/* Mensagem de erro do envio quando o horário escolhido é inválido. */
+function validateBookingSlot(dateISO, slot) {
+  var reason = slotInvalidReason(dateISO, slot);
+  if (!reason) return null;
+  if (reason === "past-date") return "Escolha uma data a partir de hoje.";
+  if (reason === "closed-day") return "Não há atendimento nesta data — escolha outro dia.";
+  if (reason === "outside-hours") return "Esse horário está fora do atendimento — escolha outro horário.";
+  if (reason === "past-slot") return "Esse horário já passou — escolha outro horário.";
+  if (reason === "past-closing") return "O atendimento terminaria após o fechamento — escolha um horário mais cedo.";
+  if (reason === "unknown-duration") return "Não foi possível calcular a duração do serviço — nenhum horário pode ser oferecido.";
+  return "Escolha outra data ou horário.";
+}
+/* Desenha as pílulas de horário (SLOTS): as inválidas para a data
+   escolhida e o agendamento atual não são oferecidas (desabilitadas). */
+function renderSlots() {
+  var box = $("time-pills");
+  if (!box) return;
+  var dateVal = bookingDateEl ? bookingDateEl.value : "";
+  var html = "";
+  /* Duração desconhecida: nenhum horário é oferecido, mesmo antes de
+     escolher a data (nunca assume 0). */
+  var unknownDuration = (longestBookingMinutes() === null);
+  SLOTS.forEach(function (slot) {
+    var reason = unknownDuration ? "unknown-duration" : (dateVal ? slotInvalidReason(dateVal, slot) : null);
+    var disabled = !!reason;
+    if (selectedTime === slot && disabled) selectedTime = null;
+    var sel = selectedTime === slot;
+    html += '<button class="pill' + (sel ? ' selected' : '') + '" type="button" data-time="' + slot + '"' + (disabled ? ' disabled title="' + esc(slotInvalidTitle(reason)) + '"' : '') + '>' + slot + '</button>';
+  });
+  box.innerHTML = html;
+  box.querySelectorAll("[data-time]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      selectedTime = btn.getAttribute("data-time");
+      box.querySelectorAll("[data-time]").forEach(function (x) { x.classList.toggle("selected", x === btn); });
+      $("drawer-error").style.display = "none";
+    });
+  });
+}
+/* Monta os campos de agendamento no drawer (só no modo appointment):
+   data, pílulas de horário e telefone; move o pagamento para depois do
+   telefone (ordem do v2) e esconde o que é de entrega/retirada. */
+function initAppointment() {
+  var form = $("cart-form");
+  var nameField = $("name-field");
+  var paymentField = $("payment-field");
+  var totalsBlock = $("totals-block");
+  var bookingHtml = '<div class="field" id="booking-date-field">' +
+    '<label for="booking-date">Data do atendimento</label>' +
+    '<input type="date" id="booking-date">' +
+    '</div>' +
+    '<div class="field" id="booking-time-field">' +
+    '<label>Horário</label>' +
+    '<div class="pills" role="group" aria-label="Horário" id="time-pills"></div>' +
+    '</div>';
+  var tmp = document.createElement("div");
+  tmp.innerHTML = bookingHtml;
+  while (tmp.firstChild) form.insertBefore(tmp.firstChild, nameField);
+  var phoneHtml = '<div class="field" id="phone-field">' +
+    '<label for="customer-phone">Seu telefone (WhatsApp)</label>' +
+    '<input type="tel" id="customer-phone" placeholder="(11) 99999-9999" autocomplete="tel">' +
+    '</div>';
+  tmp.innerHTML = phoneHtml;
+  while (tmp.firstChild) form.insertBefore(tmp.firstChild, paymentField);
+  form.insertBefore(paymentField, totalsBlock);
+  bookingDateEl = $("booking-date");
+  bookingDateEl.min = spTodayISO(new Date());
+  bookingDateEl.addEventListener("change", function () {
+    renderSlots();
+    $("drawer-error").style.display = "none";
+  });
+  renderSlots();
+  var fulfillGroup = $("fulfill-group");
+  if (fulfillGroup) fulfillGroup.style.display = "none";
+  var addressField = $("address-field");
+  if (addressField) addressField.style.display = "none";
+  var feeLine = $("cart-fee-line");
+  if (feeLine) feeLine.style.display = "none";
+  var timeLine = $("cart-time-line");
+  if (timeLine) timeLine.style.display = "none";
+}
+
 /* ---------- Render do cardápio ---------- */
 var currentFilter = "";
 var selectedFlavor = {};
@@ -819,9 +1102,13 @@ function renderMenu() {
         html += '</div></article>';
       } else {
         html += '<article class="row" data-id="' + it.id + '">';
-        html += '<div class="row-thumb">' + imgTag(it) + '</div>';
+        /* Sem foto (modo appointment): linha só de texto com barra de
+           acento à esquerda, como o v2 — sem placeholder cinzento. */
+        if (it.img) html += '<div class="row-thumb">' + imgTag(it) + '</div>';
+        else html += '<div class="row-mark" aria-hidden="true"></div>';
         html += '<div class="row-body">' + (it.tag ? '<span class="tag-inline">' + it.tag + '</span>' : '') + '<div class="row-head"><h3>' + esc(it.name) + '</h3></div>';
         html += '<p>' + esc(it.desc) + '</p>';
+        if (IS_APPOINTMENT && it.duration) html += '<p class="row-duration">Duração: ' + esc(it.duration) + '</p>';
         if (it.flavors) {
           html += '<div class="flavor-row"><span class="flavor-label">Sabor:</span>';
           it.flavors.forEach(function (f) {
@@ -831,7 +1118,7 @@ function renderMenu() {
           html += '</div>';
         }
         html += '<div class="row-foot"><span class="price">' + fmt(it.price) + '</span>' +
-                '<button class="btn-add-sm" type="button" ' + (it.cat === "bebidas" ? 'data-add="' + it.id + '"' : 'data-open="' + it.id + '"') + '>Adicionar</button></div>';
+                '<button class="btn-add-sm" type="button" ' + ((IS_APPOINTMENT || it.cat === "bebidas") ? 'data-add="' + it.id + '"' : 'data-open="' + it.id + '"') + '>Adicionar</button></div>';
         html += '</div></article>';
       }
     });
@@ -850,6 +1137,7 @@ function renderMenu() {
   });
   // Bebidas são produtos fechados e objetivos: entram direto no pedido, sem modal.
   // O sabor é escolhido nas pílulas do card; o primeiro sabor vem selecionado.
+  // No modo appointment todos os serviços entram direto, sem modal (C3).
   menu.querySelectorAll("[data-flavor]").forEach(function (btn) {
     btn.addEventListener("click", function (e) {
       e.stopPropagation();
@@ -916,34 +1204,52 @@ function openDetails(itemId) {
   var item = ITEMS.find(function (i) { return i.id === itemId; });
   if (!item) return;
   detailsItem = item;
+  /* O sabor inicial da folha é o já selecionado no card (selectedFlavor),
+     não o primeiro da lista: a escolha do cliente é preservada. */
+  var detailsFlavor = item.flavors ? (selectedFlavor[item.id] || item.flavors[0]) : null;
 
   var html = '<div class="details-close-row"><button class="sheet-close" id="details-close" type="button" aria-label="Fechar">×</button></div>';
-  html += '<div class="details-photo">' + imgTag(item) + '</div>';
+  if (item.img) html += '<div class="details-photo">' + imgTag(item) + '</div>';
   html += '<div class="details-body">';
   if (item.tag) html += '<span class="tag-inline">' + esc(item.tag) + '</span>';
   html += '<div class="details-head"><h3 id="details-title">' + esc(item.name) + '</h3>' +
           '<span class="price">' + fmt(item.price) + '</span></div>';
   html += '<p class="long-desc">' + esc(item.longDesc) + '</p>';
-  html += '<h4>Ingredientes</h4><ul>';
-  item.ingredients.forEach(function (ing) { html += '<li>' + esc(ing) + '</li>'; });
-  html += '</ul>';
-  html += '<div class="detail-row"><span>Porção</span><span>' + esc(item.portion) + '</span></div>';
-  html += '<div class="detail-row"><span>Tempo de preparo</span><span>' + esc(item.prep) + '</span></div>';
-  html += '<div class="detail-row"><span>Alérgenos</span><span>' + esc(item.allergens) + '</span></div>';
+  if (IS_APPOINTMENT) {
+    /* Detalhes do serviço (C4): "O que inclui", "Duração" e "Cuidados";
+       sem "Ingredientes", "Porção" ou "Alérgenos". */
+    html += '<h4>O que inclui</h4><ul>';
+    (item.ingredients || []).forEach(function (ing) { html += '<li>' + esc(ing) + '</li>'; });
+    html += '</ul>';
+    if (item.duration) html += '<div class="detail-row"><span>Duração</span><span>' + esc(item.duration) + '</span></div>';
+    if (item.care) html += '<div class="detail-row"><span>Cuidados</span><span>' + esc(item.care) + '</span></div>';
+  } else {
+    html += '<h4>Ingredientes</h4><ul>';
+    item.ingredients.forEach(function (ing) { html += '<li>' + esc(ing) + '</li>'; });
+    html += '</ul>';
+    html += '<div class="detail-row"><span>Porção</span><span>' + esc(item.portion) + '</span></div>';
+    html += '<div class="detail-row"><span>Tempo de preparo</span><span>' + esc(item.prep) + '</span></div>';
+    html += '<div class="detail-row"><span>Alérgenos</span><span>' + esc(item.allergens) + '</span></div>';
+  }
   if (item.flavors) {
     html += '<h4>Sabor</h4><div class="pills" id="details-flavors">';
     item.flavors.forEach(function (f, i) {
-      html += '<button class="pill' + (i === 0 ? ' selected' : '') + '" type="button" data-dflavor="' + esc(f) + '">' + esc(f) + '</button>';
+      html += '<button class="pill' + (f === detailsFlavor ? ' selected' : '') + '" type="button" data-dflavor="' + esc(f) + '">' + esc(f) + '</button>';
     });
     html += '</div>';
   }
   html += '</div>';
   html += '<div class="details-actions">';
-  if (item.cat !== "bebidas") {
-    html += '<button class="btn-confirm" id="details-customize" type="button" style="margin-top:0">Personalizar e adicionar</button>';
-  }
-  if (!item.hasDoneness) {
-    html += '<button class="btn-secondary" id="details-direct" type="button">Adicionar direto · ' + fmt(item.price) + '</button>';
+  if (IS_APPOINTMENT) {
+    /* Um único botão: o serviço entra direto no agendamento (C3). */
+    html += '<button class="btn-confirm" id="details-add" type="button" style="margin-top:0">Adicionar · ' + fmt(item.price) + '</button>';
+  } else {
+    if (item.cat !== "bebidas") {
+      html += '<button class="btn-confirm" id="details-customize" type="button" style="margin-top:0">Personalizar e adicionar</button>';
+    }
+    if (!item.hasDoneness) {
+      html += '<button class="btn-secondary" id="details-direct" type="button">Adicionar direto · ' + fmt(item.price) + '</button>';
+    }
   }
   html += '</div>';
 
@@ -953,12 +1259,16 @@ function openDetails(itemId) {
   $("details-sheet").scrollTop = 0; /* v6.2.3: ao reabrir os detalhes de outro prato, a folha voltava com a rolagem anterior e a foto parecia cortada — tem que ser depois de abrir, senão o display:none ignora o scrollTop */
 
   $("details-close").addEventListener("click", closeDetails);
-  var detailsFlavor = item.flavors ? item.flavors[0] : null;
   var dFlavorBtns = document.querySelectorAll("[data-dflavor]");
   dFlavorBtns.forEach(function (b) {
     b.addEventListener("click", function () {
       detailsFlavor = b.getAttribute("data-dflavor");
       dFlavorBtns.forEach(function (x) { x.classList.toggle("selected", x === b); });
+      /* Sincroniza com o card: a escolha feita nos detalhes passa a ser
+         a seleção do item (o "Adicionar" do card usa selectedFlavor). */
+      selectedFlavor[item.id] = detailsFlavor;
+      var cardPills = document.querySelectorAll('[data-flavor][data-item="' + item.id + '"]');
+      cardPills.forEach(function (x) { x.classList.toggle("selected", x.getAttribute("data-flavor") === detailsFlavor); });
     });
   });
   var customizeBtn = $("details-customize");
@@ -977,6 +1287,17 @@ function openDetails(itemId) {
       closeDetails();
       renderCart();
       showToast("✓ Adicionado: " + it.name + (detailsFlavor ? " — " + detailsFlavor : ""));
+    });
+  }
+  /* Modo appointment: um único botão adiciona o serviço direto (C3). */
+  var addBtn = $("details-add");
+  if (addBtn) {
+    addBtn.addEventListener("click", function () {
+      var it = detailsItem;
+      addCartEntry(it, { doneness: null, extras: [], removals: [], allergies: [], combo: false, notes: "", qty: 1, flavor: null });
+      closeDetails();
+      renderCart();
+      showToast("✓ Adicionado: " + it.name);
     });
   }
 }
@@ -1304,13 +1625,14 @@ function renderCart() {
     $("cart-count").textContent = count;
     $("cart-total").textContent = fmt(cartTotal() + fee);
     var feeNote = $("cart-fee-note");
-    if (feeNote) feeNote.textContent = fulfillment === "Entrega" ? (DELIVERY.fee > 0 ? "inclui " + fmt(DELIVERY.fee) + " de entrega" : "entrega grátis") : "retirada · sem taxa";
+    if (feeNote) feeNote.textContent = IS_APPOINTMENT ? "" : (fulfillment === "Entrega" ? (DELIVERY.fee > 0 ? "inclui " + fmt(DELIVERY.fee) + " de entrega" : "entrega grátis") : "retirada · sem taxa");
   } else {
     bar.classList.remove("show");
   }
-  // Textos que dependem de entrega ou retirada.
+  // Textos que dependem de entrega ou retirada (só no modo menu; o
+  // modo appointment não tem entrega, taxa nem tempo estimado — C10).
   var timeLine = $("cart-time-line");
-  if (timeLine) {
+  if (timeLine && !IS_APPOINTMENT) {
     var timeLabel = timeLine.querySelector("span:first-child");
     var timeValue = $("cart-time");
     if (fulfillment === "Entrega") {
@@ -1323,16 +1645,19 @@ function renderCart() {
   }
   var dataNote = $("drawer-note-text");
   if (dataNote) {
-    dataNote.textContent = fulfillment === "Entrega"
+    dataNote.textContent = IS_APPOINTMENT
+      ? "Usamos seus dados (nome e telefone) só para confirmar e lembrar este agendamento."
+      : fulfillment === "Entrega"
       ? "Usamos seus dados (nome, endereço e telefone) só para preparar e entregar este pedido."
       : "Usamos seus dados (nome e telefone) só para preparar este pedido.";
   }
 
   var box = $("cart-items");
   if (!cart.length) {
-    box.innerHTML = '<p class="cart-empty">Seu pedido está vazio. Toque em um item do cardápio para começar.</p>';
+    box.innerHTML = '<p class="cart-empty">' + (IS_APPOINTMENT ? "Seu agendamento está vazio. Toque em um serviço para começar." : "Seu pedido está vazio. Toque em um item do cardápio para começar.") + '</p>';
     $("cart-form").style.display = "none";
     saveCart();
+    if (IS_APPOINTMENT && bookingDateEl) renderSlots();
     return;
   }
   $("cart-form").style.display = "block";
@@ -1342,18 +1667,23 @@ function renderCart() {
     html += '<div class="cart-item"><div class="cart-item-head"><b>' + c.qty + '× ' + esc(c.item.name) +
             (c.combo ? ' · Combo' : '') + '</b><span class="ci-price">' + fmt(c.qty * c.unit) + '</span></div>';
     var details = [];
-    if (c.doneness) details.push('<b>Ponto:</b>&nbsp;' + esc(c.doneness));
-    if (c.flavor) details.push('<b>Sabor:</b>&nbsp;' + esc(c.flavor));
-    if (c.extras.length) {
-      var names = c.extras.map(function (id) {
-        var ex = EXTRAS.find(function (e) { return e.id === id; });
-        return ex ? ex.name + " (+" + fmt(ex.price) + ")" : id;
-      });
-      details.push('<b>Adicionais:</b>&nbsp;' + esc(names.join(", ")));
+    if (IS_APPOINTMENT) {
+      /* Duração por linha, sem soma (D5, como no v2). */
+      if (c.item.duration) details.push("Duração: " + esc(c.item.duration));
+    } else {
+      if (c.doneness) details.push('<b>Ponto:</b>&nbsp;' + esc(c.doneness));
+      if (c.flavor) details.push('<b>Sabor:</b>&nbsp;' + esc(c.flavor));
+      if (c.extras.length) {
+        var names = c.extras.map(function (id) {
+          var ex = EXTRAS.find(function (e) { return e.id === id; });
+          return ex ? ex.name + " (+" + fmt(ex.price) + ")" : id;
+        });
+        details.push('<b>Adicionais:</b>&nbsp;' + esc(names.join(", ")));
+      }
+      if (c.removals.length) details.push('<b>Tirar:</b> sem ' + esc(c.removals.map(function (r) { return r.toLowerCase(); }).join(", sem ")));
+      if (c.allergies && c.allergies.length) details.push('<b>Alergia:</b>&nbsp;' + esc(c.allergies.join(", ")) + ' — só para este pedido');
+      if (c.notes) details.push('<b>Obs.:</b> ' + esc(c.notes));
     }
-    if (c.removals.length) details.push('<b>Tirar:</b> sem ' + esc(c.removals.map(function (r) { return r.toLowerCase(); }).join(", sem ")));
-    if (c.allergies && c.allergies.length) details.push('<b>Alergia:</b>&nbsp;' + esc(c.allergies.join(", ")) + ' — só para este pedido');
-    if (c.notes) details.push('<b>Obs.:</b> ' + esc(c.notes));
     if (details.length) html += '<p class="detail">' + details.join('<br>') + '</p>';
     html += '<div class="ci-controls">' +
             '<button class="qty-btn" type="button" data-dec="' + i + '" aria-label="Diminuir">−</button>' +
@@ -1379,13 +1709,28 @@ function renderCart() {
 
   $("cart-subtotal").textContent = fmt(cartTotal());
   var feeEl = $("cart-fee");
-  if (feeEl) feeEl.textContent = fee > 0 ? fmt(fee) : (fulfillment === "Entrega" ? "Entrega Grátis" : "Grátis (retirada)");
+  if (feeEl && !IS_APPOINTMENT) feeEl.textContent = fee > 0 ? fmt(fee) : (fulfillment === "Entrega" ? "Entrega Grátis" : "Grátis (retirada)");
   $("cart-total-2").textContent = fmt(cartTotal() + fee);
   saveCart();
+  /* A duração do serviço mais longo pode ter mudado: revalida os slots. */
+  if (IS_APPOINTMENT && bookingDateEl) renderSlots();
 }
 /* Restaura o carrinho salvo (validado contra o catálogo atual) antes de renderizar. */
 cart = restoreCart();
 renderCart();
+if (IS_APPOINTMENT) initAppointment();
+/* Dados pessoais ficam só na sessão: ao carregar a página, os campos
+   começam vazios. Sem isso, alguns navegadores restauram o valor dos
+   campos estáticos ao recarregar (o Firefox restaura; o Chromium não),
+   e o nome voltaria — o que a regra de privacidade proíbe. O carrinho
+   (serviços estruturados) é o único dado restaurado, via localStorage. */
+$("customer-name").value = "";
+$("customer-address").value = "";
+$("opt-marketing").checked = false;
+if (IS_APPOINTMENT) {
+  $("customer-phone").value = "";
+  $("booking-date").value = "";
+}
 
 $("cart-bar").addEventListener("click", function () {
   renderCart();
@@ -1405,6 +1750,7 @@ $("cart-drawer").addEventListener("click", function (e) {
 
 var payment = CONFIG.payments[0];
 function payLabel(value) {
+  if (IS_APPOINTMENT) return value;
   if (value === "Cartão") return fulfillment === "Entrega" ? "Cartão na entrega" : "Cartão na retirada";
   return value;
 }
@@ -1452,6 +1798,61 @@ $("privacy-overlay").addEventListener("click", function (e) {
 $("send-order").addEventListener("click", function () {
   var name = $("customer-name").value.trim();
   var err = $("drawer-error");
+  if (IS_APPOINTMENT) {
+    /* Agendamento: validações nesta ordem — vazio, nome, telefone, data,
+       horário — e depois o horário ESCOLHIDO (data/hora futura, dentro
+       do funcionamento, com a duração do serviço mais longo). O selo
+       aberto/fechado de "agora" NÃO bloqueia o agendamento (D4). */
+    if (!cart.length) { err.textContent = "Seu agendamento está vazio."; err.style.display = "block"; return; }
+    if (!name) { err.textContent = "Informe seu nome para agendar."; err.style.display = "block"; $("customer-name").focus(); return; }
+    var phone = $("customer-phone").value.trim();
+    if (!phone) { err.textContent = "Informe seu telefone para confirmarmos o agendamento."; err.style.display = "block"; $("customer-phone").focus(); return; }
+    var dateVal = $("booking-date").value;
+    if (!dateVal) { err.textContent = "Escolha a data do atendimento."; err.style.display = "block"; $("booking-date").focus(); return; }
+    if (!selectedTime) { err.textContent = "Escolha um horário."; err.style.display = "block"; return; }
+    var slotErr = validateBookingSlot(dateVal, selectedTime);
+    if (slotErr) { err.textContent = slotErr; err.style.display = "block"; return; }
+    err.style.display = "none";
+
+    /* Mensagem de agendamento (C9): usa config.name (corrige "STUDIO
+       UNHAS"), inclui telefone, data/hora e duração por linha; sem taxa
+       nem retirada. */
+    var lines = [];
+    lines.push("*NOVO AGENDAMENTO — " + CONFIG.name.toUpperCase() + "*");
+    lines.push("Cliente: " + name);
+    lines.push("Telefone: " + phone);
+    lines.push("Data: " + fmtDate(dateVal) + " às " + selectedTime);
+    lines.push("");
+    cart.forEach(function (c, i) {
+      lines.push((i + 1) + ") " + c.qty + "x " + c.item.name + (c.item.duration ? " (" + c.item.duration + ")" : "") + " — " + fmt(c.qty * c.unit));
+    });
+    lines.push("");
+    lines.push("Subtotal: " + fmt(cartTotal()));
+    lines.push("Pagamento: " + payLabel(payment));
+    lines.push("*Total: " + fmt(cartTotal()) + "*");
+    var marketing = $("opt-marketing");
+    if (marketing && marketing.checked) lines.push("Cliente aceitou receber ofertas no WhatsApp.");
+
+    var url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
+    var win = window.open(url, "_blank");
+    /* Agendamento enviado: limpa o carrinho em memória e no
+       armazenamento, e limpa os campos da sessão (nome, telefone, data
+       e horário não são persistidos). Se o navegador bloqueou a janela
+       (win null), o agendamento não foi enviado — o carrinho é
+       preservado para tentar de novo. */
+    if (win) {
+      cart = [];
+      saveCart();
+      $("customer-name").value = "";
+      $("customer-phone").value = "";
+      $("booking-date").value = "";
+      selectedTime = null;
+      renderSlots();
+      renderCart();
+    }
+    return;
+  }
+
   if (!cart.length) { err.textContent = "Seu pedido está vazio."; err.style.display = "block"; return; }
   if (!name) { err.textContent = "Informe seu nome para enviar o pedido."; err.style.display = "block"; $("customer-name").focus(); return; }
   err.style.display = "none";
