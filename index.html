@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- FAKSINE · Template v7.1.3 · smash-do-bairro · Smash do Bairro · 09/12/2026 11:06 -03 · cb738663 -->
+<!-- FAKSINE · Template v7.1.5 · smash-do-bairro · Smash do Bairro · 09/12/2026 12:58 -03 · cb738663 -->
 <!-- Template V7 — FAKSINE. Base: modelo v6.2.3 (congelado). Os dados do estabelecimento vêm de config.json, injetados pelo build no bloco #store-config. Não edite dados de cliente neste arquivo. -->
 <html lang="pt-BR">
 <head>
@@ -176,7 +176,7 @@
      o corpo rola e o cabeçalho fica fixo no topo. */
   .sheet>.privacy-body{flex:1 1 auto;min-height:0;overflow-y:auto}
   .sheet-grip{width:44px;height:4px;background:var(--line);border-radius:99px;margin:8px auto 14px}
-  .sheet-head{display:flex;gap:14px;align-items:flex-start;position:sticky;top:0;z-index:2;background:rgba(var(--glass-rgb),.88);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);margin:0 -20px;padding:12px 20px 10px}
+  .sheet-head{flex:0 0 auto;display:flex;gap:14px;align-items:flex-start;background:rgba(var(--glass-rgb),.88);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);margin:0 -20px;padding:12px 20px 10px}
   .sheet-head .row-thumb{flex-basis:96px;width:96px;height:96px}
   .sheet-head h3{font-size:18px;font-weight:800;line-height:1.3}
   .sheet-head p{font-size:13px;color:var(--muted);margin-top:3px}
@@ -296,7 +296,8 @@
   .ci-remove{margin-left:auto;background:none;border:0;color:var(--danger);font-size:13px;font-weight:700;cursor:pointer}
   .fulfill{display:flex;gap:8px;margin-top:20px}
   .fulfill .pill{flex:1;text-align:center;padding:12px 6px;font-size:13px;white-space:nowrap}
-  .drawer-head,.privacy-head{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;background:rgba(var(--glass-rgb),.88);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);margin:0 -20px;padding:12px 20px 8px}
+  .drawer-head{flex:0 0 auto;display:flex;align-items:flex-start;background:rgba(var(--glass-rgb),.88);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);margin:0 -20px;padding:12px 20px 8px}
+  .privacy-head{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;background:rgba(var(--glass-rgb),.88);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);margin:0 -20px;padding:12px 20px 8px}
   .field{margin-top:14px}
   .field label{font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
   .field input{
@@ -414,7 +415,7 @@
 
   <footer>
     <p><button class="linklike" id="privacy-link-footer" type="button">Política de Privacidade</button></p>
-    <p id="version-stamp">FAKSINE · Template v7.1.3 · smash-do-bairro · Smash do Bairro · 09/12/2026 11:06 -03 · cb738663</p>
+    <p id="version-stamp">FAKSINE · Template v7.1.5 · smash-do-bairro · Smash do Bairro · 09/12/2026 12:58 -03 · cb738663</p>
   </footer>
 </div>
 
@@ -434,7 +435,6 @@
 <div class="overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
   <div class="sheet">
     <div class="sheet-grip"></div>
-    <div class="sheet-scroll">
     <div class="sheet-head">
       <div class="row-thumb" id="modal-thumb"></div>
       <div>
@@ -443,6 +443,7 @@
       </div>
       <button class="sheet-close" id="modal-close" type="button" aria-label="Fechar">×</button>
     </div>
+    <div class="sheet-scroll">
     <div id="modal-body"></div>
     <div class="qty-row">
       <span>Quantidade</span>
@@ -465,7 +466,6 @@
 <div class="drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Seu pedido">
   <div class="drawer-sheet">
     <div class="sheet-grip"></div>
-    <div class="drawer-scroll">
     <div class="drawer-head">
       <div>
         <h3 id="drawer-title">Seu pedido</h3>
@@ -473,6 +473,7 @@
       </div>
       <button class="sheet-close" id="cart-close" type="button" aria-label="Fechar" style="margin-left:auto">×</button>
     </div>
+    <div class="drawer-scroll">
     <div class="steps" aria-label="Passos do pedido">
       <div class="step"><b>1</b>Escolher</div>
       <div class="step"><b>2</b>Personalizar</div>
@@ -1747,6 +1748,7 @@ function renderCart() {
     if (feeNote) feeNote.textContent = IS_APPOINTMENT ? "" : (fulfillment === "Entrega" ? (DELIVERY.fee > 0 ? "inclui " + fmt(DELIVERY.fee) + " de entrega" : "entrega grátis") : "retirada · sem taxa");
   } else {
     bar.classList.remove("show");
+    $("cart-count").textContent = "0";
   }
   // Textos que dependem de entrega ou retirada (só no modo menu; o
   // modo appointment não tem entrega, taxa nem tempo estimado — C10).
