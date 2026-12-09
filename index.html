@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- FAKSINE · Template v7.1.2 · smash-do-bairro · Smash do Bairro · 09/12/2026 08:47 -03 · cb738663 -->
+<!-- FAKSINE · Template v7.1.3 · smash-do-bairro · Smash do Bairro · 09/12/2026 11:06 -03 · cb738663 -->
 <!-- Template V7 — FAKSINE. Base: modelo v6.2.3 (congelado). Os dados do estabelecimento vêm de config.json, injetados pelo build no bloco #store-config. Não edite dados de cliente neste arquivo. -->
 <html lang="pt-BR">
 <head>
@@ -161,12 +161,20 @@
   }
   .overlay.open{display:flex}
   .sheet{
-    width:100%;max-width:600px;max-height:88vh;overflow-y:auto;
+    width:100%;max-width:600px;max-height:88vh;overflow:hidden;
+    display:flex;flex-direction:column;
     background:rgba(var(--glass-rgb),.85);
     -webkit-backdrop-filter:blur(22px) saturate(150%);
     backdrop-filter:blur(22px) saturate(150%);
     border-radius:18px 18px 0 0;padding:8px 20px 20px;
   }
+  /* Região rolável dos sheets (v7.1.3, §2.1): o rodapé fixo fica fora dela,
+     então o botão nunca cobre o conteúdo durante a rolagem. */
+  .sheet-scroll,.drawer-scroll,.details-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+  .sheet-foot,.drawer-foot{flex:0 0 auto}
+  /* A folha de privacidade usa o mesmo .sheet sem região rolável própria:
+     o corpo rola e o cabeçalho fica fixo no topo. */
+  .sheet>.privacy-body{flex:1 1 auto;min-height:0;overflow-y:auto}
   .sheet-grip{width:44px;height:4px;background:var(--line);border-radius:99px;margin:8px auto 14px}
   .sheet-head{display:flex;gap:14px;align-items:flex-start;position:sticky;top:0;z-index:2;background:rgba(var(--glass-rgb),.88);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);margin:0 -20px;padding:12px 20px 10px}
   .sheet-head .row-thumb{flex-basis:96px;width:96px;height:96px}
@@ -219,14 +227,14 @@
   .btn-confirm{
     width:100%;margin-top:14px;background:var(--accent);color:var(--on-accent);border:0;border-radius:10px;
     font-size:16px;font-weight:800;padding:16px;cursor:pointer;
-    position:sticky;bottom:0;z-index:2;box-shadow:0 -10px 18px rgba(var(--bg-rgb),.6);
   }
   .btn-confirm:disabled{opacity:.45;cursor:not-allowed}
   .modal-error{display:none;margin-top:10px;color:var(--error);font-size:13px;font-weight:600;text-align:center}
 
   /* ---------- Tela de detalhes do item ---------- */
   .details-sheet{
-    width:100%;max-width:600px;max-height:92vh;overflow-y:auto;
+    width:100%;max-width:600px;max-height:92vh;overflow:hidden;
+    display:flex;flex-direction:column;
     background:rgba(var(--glass-rgb),.85);
     -webkit-backdrop-filter:blur(22px) saturate(150%);
     backdrop-filter:blur(22px) saturate(150%);
@@ -246,10 +254,10 @@
   .detail-row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
   .detail-row span:first-child{color:var(--muted);flex:0 0 auto}
   .detail-row span:last-child{text-align:right;font-weight:600}
-  .details-actions{position:sticky;bottom:0;background:rgba(var(--glass-rgb),.88);
+  .details-actions{background:rgba(var(--glass-rgb),.88);
     -webkit-backdrop-filter:blur(20px) saturate(150%);
     backdrop-filter:blur(20px) saturate(150%);
-    padding:14px 20px 20px;display:flex;flex-direction:column;gap:10px;border-top:1px solid rgba(255,255,255,.09);margin-top:20px}
+    padding:14px 20px 20px;display:flex;flex-direction:column;gap:10px;border-top:1px solid rgba(255,255,255,.09);margin-top:20px;flex:0 0 auto}
   .btn-secondary{
     width:100%;background:transparent;color:var(--accent);border:1px solid var(--accent);border-radius:10px;
     font-size:15px;font-weight:800;padding:14px;cursor:pointer;
@@ -264,11 +272,12 @@
   }
   .drawer.open{display:flex}
   .drawer-sheet{
-    width:100%;max-width:600px;max-height:92vh;overflow-y:auto;
+    width:100%;max-width:600px;max-height:92vh;overflow:hidden;
+    display:flex;flex-direction:column;
     background:rgba(var(--glass-rgb),.85);
     -webkit-backdrop-filter:blur(22px) saturate(150%);
     backdrop-filter:blur(22px) saturate(150%);
-    border-radius:18px 18px 0 0;padding:8px 20px 120px;
+    border-radius:18px 18px 0 0;padding:8px 20px 20px;
   }
   .drawer-sheet h3{font-size:19px;font-weight:800;margin:6px 0 4px}
   .drawer-sheet .sub{font-size:13px;color:var(--muted);margin-bottom:14px}
@@ -302,10 +311,17 @@
   .btn-whats{
     width:100%;margin-top:16px;background:var(--whats);color:#fff;border:0;border-radius:10px;
     font-size:16px;font-weight:800;padding:16px;cursor:pointer;
-    position:sticky;bottom:0;z-index:2;box-shadow:0 -10px 18px rgba(var(--bg-rgb),.6);
   }
   .btn-whats:disabled{opacity:.45;cursor:not-allowed}
   .drawer-error{display:none;margin-top:10px;color:var(--error);font-size:13px;font-weight:600;text-align:center}
+  /* Aviso persistente de loja fechada (v7.1.3, §2.2): fica no rodapé fixo,
+     acima do botão — visível sem rolar. */
+  .closed-notice{display:none;margin:0 0 10px;padding:10px 12px;background:rgba(192,57,43,.12);border:1px solid rgba(192,57,43,.35);border-radius:10px;color:var(--error);font-size:13px;font-weight:700;line-height:1.5;text-align:center}
+  /* Limpar carrinho (v7.1.3, §2.3): linha discreta acima da lista, longe do
+     botão de envio; visível só com o carrinho não vazio. */
+  .clear-row{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:2px 0 6px}
+  .btn-clear-cart{background:none;border:0;color:var(--danger);font-size:13px;font-weight:700;cursor:pointer;padding:8px 4px}
+  .btn-clear-cancel{background:none;border:1px solid var(--line);border-radius:8px;color:var(--text);font-size:13px;font-weight:700;cursor:pointer;padding:8px 12px}
   .cart-empty{padding:28px 0;text-align:center;color:var(--muted);font-size:15px}
 
   /* ---------- Sabores das bebidas / toast / privacidade ---------- */
@@ -398,7 +414,7 @@
 
   <footer>
     <p><button class="linklike" id="privacy-link-footer" type="button">Política de Privacidade</button></p>
-    <p id="version-stamp">FAKSINE · Template v7.1.2 · smash-do-bairro · Smash do Bairro · 09/12/2026 08:47 -03 · cb738663</p>
+    <p id="version-stamp">FAKSINE · Template v7.1.3 · smash-do-bairro · Smash do Bairro · 09/12/2026 11:06 -03 · cb738663</p>
   </footer>
 </div>
 
@@ -418,6 +434,7 @@
 <div class="overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
   <div class="sheet">
     <div class="sheet-grip"></div>
+    <div class="sheet-scroll">
     <div class="sheet-head">
       <div class="row-thumb" id="modal-thumb"></div>
       <div>
@@ -436,8 +453,11 @@
       </div>
     </div>
     <div class="modal-total"><span>Total do item</span><strong id="modal-total">R$ 0,00</strong></div>
+    </div>
+    <div class="sheet-foot">
     <button class="btn-confirm" id="modal-add" type="button">Adicionar ao pedido</button>
     <p class="modal-error" id="modal-error">Escolha o ponto da carne para continuar.</p>
+    </div>
   </div>
 </div>
 
@@ -445,6 +465,7 @@
 <div class="drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Seu pedido">
   <div class="drawer-sheet">
     <div class="sheet-grip"></div>
+    <div class="drawer-scroll">
     <div class="drawer-head">
       <div>
         <h3 id="drawer-title">Seu pedido</h3>
@@ -456,6 +477,10 @@
       <div class="step"><b>1</b>Escolher</div>
       <div class="step"><b>2</b>Personalizar</div>
       <div class="step active"><b>3</b>Enviar</div>
+    </div>
+    <div class="clear-row" id="clear-row" hidden>
+      <button class="btn-clear-cart" id="clear-cart" type="button">Limpar carrinho</button>
+      <button class="btn-clear-cancel" id="clear-cancel" type="button" hidden>Cancelar</button>
     </div>
     <div id="cart-items"></div>
     <div id="cart-form">
@@ -487,8 +512,12 @@
       </div>
       <label class="check" style="margin-top:16px"><input type="checkbox" id="opt-marketing"> Quero receber ofertas e novidades no WhatsApp <span class="free">opcional</span></label>
       <p class="drawer-note"><span id="drawer-note-text">Usamos seus dados (nome, endereço e telefone) só para preparar e entregar este pedido.</span> <button type="button" class="linklike" id="privacy-link-cart">Política de Privacidade</button></p>
-      <button class="btn-whats" id="send-order" type="button">Enviar pedido pelo WhatsApp</button>
-      <p class="drawer-error" id="drawer-error">Informe seu nome para enviar o pedido.</p>
+    </div>
+    </div>
+    <div class="drawer-foot" id="drawer-foot">
+    <p class="closed-notice" id="closed-notice"></p>
+    <button class="btn-whats" id="send-order" type="button">Enviar pedido pelo WhatsApp</button>
+    <p class="drawer-error" id="drawer-error">Informe seu nome para enviar o pedido.</p>
     </div>
   </div>
 </div>
@@ -880,7 +909,7 @@ function nextOpeningText(hours, date) {
   if (n.dayOffset === 1) return "amanhã às " + fmtHour(n.open);
   return "na " + DAY_NAMES[n.dayKey].toLowerCase() + " às " + fmtHour(n.open);
 }
-(function updateStatus() {
+function updateStatus() {
   var now = new Date();
   var iv = currentInterval(CONFIG.hours, now);
   var pill = $("status-pill");
@@ -893,7 +922,97 @@ function nextOpeningText(hours, date) {
     var next = nextOpeningText(CONFIG.hours, now);
     text.textContent = next ? "Fechado agora · abre " + next : "Fechado agora";
   }
-})();
+}
+updateStatus();
+
+/* ---------- Estado de aberto/fechado no drawer (modo menu, §2.2/§2.2.1) ----------
+   Um único setTimeout de disparo único até a próxima virada (abertura ou
+   fechamento); sem polling e sem temporizador com o drawer fechado. */
+var openStateTimer = null;
+/* Milissegundos do relógio de São Paulo desde 0h, com precisão de segundos
+   e milissegundos. Premissa: o deslocamento entre o fuso do dispositivo e
+   America/Sao_Paulo é sempre um número inteiro de minutos, logo os segundos
+   e milissegundos do relógio local coincidem com os de São Paulo; só hora e
+   minuto precisam do cálculo via Intl (já existente em spMinutes()). */
+function spWallMs(date) {
+  return spMinutes(date) * 60000 + date.getSeconds() * 1000 + date.getMilliseconds();
+}
+/* Atraso em ms até a próxima virada (abertura, se fechado; fechamento, se
+   aberto). null quando não há próxima abertura (nextOpening() null, §2.2.2).
+   Regra de fechamento POR TRECHO para intervalos que cruzam a meia-noite
+   (ex.: 18h–02h): às 23h fecha às 02h do dia seguinte (180 min); à 01h
+   fecha às 02h do mesmo dia (60 min) — nunca somar 24h só porque
+   close <= open. Atraso <= 0 (corrida na virada ou jitter) → 1000 ms. */
+function nextTransitionDelayMs(hours, date) {
+  var now = date || new Date();
+  var wall = spWallMs(now);
+  var iv = currentInterval(hours, now);
+  var delay;
+  if (iv) {
+    var openMin = minutesOf(iv.open), closeMin = minutesOf(iv.close);
+    if (closeMin > openMin) {
+      delay = closeMin * 60000 - wall;
+    } else if (spMinutes(now) >= openMin) {
+      delay = (1440 * 60000 - wall) + closeMin * 60000; // trecho antes da meia-noite: fecha no dia seguinte
+    } else {
+      delay = closeMin * 60000 - wall; // trecho depois da meia-noite: fecha no mesmo dia
+    }
+  } else {
+    var next = nextOpening(hours, now);
+    if (!next) return null;
+    delay = next.dayOffset * 86400000 + minutesOf(next.open) * 60000 - wall;
+  }
+  return delay <= 0 ? 1000 : delay;
+}
+/* Mensagem de fechado num único ponto (rótulo, aviso e validação): inclui o
+   horário de funcionamento do dia da próxima abertura, quando há uma. */
+function closedNoticeText() {
+  var n = nextOpening(CONFIG.hours, new Date());
+  if (!n) return "Estamos fechados agora · sem previsão de abertura.";
+  var sched = CONFIG.hours[n.dayKey];
+  var hours = sched ? " Funcionamento: " + fmtHour(sched[0]) + "–" + fmtHour(sched[1]) + "." : "";
+  return "Estamos fechados agora · abre " + nextOpeningText(CONFIG.hours, new Date()) + "." + hours;
+}
+/* Reavalia aberto/fechado e aplica o estado do §2.2 ao drawer (botão, rótulo
+   e aviso) e ao selo do cabeçalho. Sem efeito no modo appointment. */
+function refreshSendState() {
+  if (IS_APPOINTMENT) return;
+  var btn = $("send-order");
+  var notice = $("closed-notice");
+  if (!btn) return;
+  if (isOpenAt(CONFIG.hours, new Date())) {
+    btn.disabled = false;
+    btn.textContent = "Enviar pedido pelo WhatsApp";
+    if (notice) notice.style.display = "none";
+  } else {
+    var next = nextOpeningText(CONFIG.hours, new Date());
+    btn.disabled = true;
+    btn.textContent = next ? "Fechado · abre " + next : "Fechado · sem previsão de abertura";
+    if (notice) {
+      notice.textContent = closedNoticeText();
+      notice.style.display = "block";
+    }
+  }
+  updateStatus();
+}
+/* Arma o temporizador único até a próxima virada (limpando o anterior).
+   Nada é armado sem próxima virada ou com o drawer fechado. */
+function scheduleOpenStateRefresh() {
+  if (IS_APPOINTMENT) return;
+  cancelOpenStateRefresh();
+  if (!$("cart-drawer").classList.contains("open")) return;
+  var delay = nextTransitionDelayMs(CONFIG.hours, new Date());
+  if (delay === null) return;
+  openStateTimer = setTimeout(function () {
+    openStateTimer = null;
+    if (!$("cart-drawer").classList.contains("open")) return;
+    refreshSendState();
+    scheduleOpenStateRefresh();
+  }, delay);
+}
+function cancelOpenStateRefresh() {
+  if (openStateTimer !== null) { clearTimeout(openStateTimer); openStateTimer = null; }
+}
 
 /* ---------- Agendamento (modo appointment, D1/D4/D6) ----------
    Data e horário ESCOLHIDOS, no fuso America/Sao_Paulo. O selo
@@ -1208,7 +1327,7 @@ function openDetails(itemId) {
      não o primeiro da lista: a escolha do cliente é preservada. */
   var detailsFlavor = item.flavors ? (selectedFlavor[item.id] || item.flavors[0]) : null;
 
-  var html = '<div class="details-close-row"><button class="sheet-close" id="details-close" type="button" aria-label="Fechar">×</button></div>';
+  var html = '<div class="details-scroll" id="details-scroll"><div class="details-close-row"><button class="sheet-close" id="details-close" type="button" aria-label="Fechar">×</button></div>';
   if (item.img) html += '<div class="details-photo">' + imgTag(item) + '</div>';
   html += '<div class="details-body">';
   if (item.tag) html += '<span class="tag-inline">' + esc(item.tag) + '</span>';
@@ -1238,7 +1357,7 @@ function openDetails(itemId) {
     });
     html += '</div>';
   }
-  html += '</div>';
+  html += '</div></div>';
   html += '<div class="details-actions">';
   if (IS_APPOINTMENT) {
     /* Um único botão: o serviço entra direto no agendamento (C3). */
@@ -1256,7 +1375,7 @@ function openDetails(itemId) {
   $("details-sheet").innerHTML = html;
   $("details-overlay").classList.add("open");
   document.body.style.overflow = "hidden";
-  $("details-sheet").scrollTop = 0; /* v6.2.3: ao reabrir os detalhes de outro prato, a folha voltava com a rolagem anterior e a foto parecia cortada — tem que ser depois de abrir, senão o display:none ignora o scrollTop */
+  $("details-scroll").scrollTop = 0; /* v6.2.3: ao reabrir os detalhes de outro prato, a folha voltava com a rolagem anterior e a foto parecia cortada — tem que ser depois de abrir, senão o display:none ignora o scrollTop */
 
   $("details-close").addEventListener("click", closeDetails);
   var dFlavorBtns = document.querySelectorAll("[data-dflavor]");
@@ -1656,11 +1775,21 @@ function renderCart() {
   if (!cart.length) {
     box.innerHTML = '<p class="cart-empty">' + (IS_APPOINTMENT ? "Seu agendamento está vazio. Toque em um serviço para começar." : "Seu pedido está vazio. Toque em um item do cardápio para começar.") + '</p>';
     $("cart-form").style.display = "none";
+    /* Rodapé fixo e botão de limpar só existem com carrinho não vazio. */
+    var footEmpty = $("drawer-foot");
+    if (footEmpty) footEmpty.style.display = "none";
+    var clearRowEmpty = $("clear-row");
+    if (clearRowEmpty) clearRowEmpty.hidden = true;
+    resetClearConfirm();
     saveCart();
     if (IS_APPOINTMENT && bookingDateEl) renderSlots();
     return;
   }
   $("cart-form").style.display = "block";
+  var foot = $("drawer-foot");
+  if (foot) foot.style.display = "block";
+  var clearRow = $("clear-row");
+  if (clearRow) clearRow.hidden = false;
 
   var html = "";
   cart.forEach(function (c, i) {
@@ -1736,17 +1865,63 @@ $("cart-bar").addEventListener("click", function () {
   renderCart();
   $("cart-drawer").classList.add("open");
   document.body.style.overflow = "hidden";
+  refreshSendState();
+  scheduleOpenStateRefresh();
 });
 $("cart-close").addEventListener("click", function () {
   $("cart-drawer").classList.remove("open");
   document.body.style.overflow = "";
+  cancelOpenStateRefresh();
 });
 $("cart-drawer").addEventListener("click", function (e) {
   if (e.target === $("cart-drawer")) {
     $("cart-drawer").classList.remove("open");
     document.body.style.overflow = "";
+    cancelOpenStateRefresh();
   }
 });
+/* Aba em segundo plano: os navegadores limitam setTimeout com a aba oculta;
+   ao voltar, o estado é recalculado (só com o drawer aberto, modo menu). */
+document.addEventListener("visibilitychange", function () {
+  if (!document.hidden && $("cart-drawer").classList.contains("open")) {
+    refreshSendState();
+    scheduleOpenStateRefresh();
+  }
+});
+window.addEventListener("focus", function () {
+  if ($("cart-drawer").classList.contains("open")) {
+    refreshSendState();
+    scheduleOpenStateRefresh();
+  }
+});
+
+/* ---------- Limpar carrinho (v7.1.3, §2.3) ----------
+   Confirmação em dois passos dentro do template (sem window.confirm()):
+   o primeiro toque pede confirmação, o segundo executa; "Cancelar" ou
+   ~5 s sem ação revertem. Os campos de sessão não são tocados. */
+var clearConfirmTimer = null;
+var clearConfirming = false;
+function resetClearConfirm() {
+  clearConfirming = false;
+  if (clearConfirmTimer) { clearTimeout(clearConfirmTimer); clearConfirmTimer = null; }
+  var btn = $("clear-cart"), cancel = $("clear-cancel");
+  if (btn) btn.textContent = "Limpar carrinho";
+  if (cancel) cancel.hidden = true;
+}
+$("clear-cart").addEventListener("click", function () {
+  if (!clearConfirming) {
+    clearConfirming = true;
+    $("clear-cart").textContent = "Confirmar limpeza?";
+    $("clear-cancel").hidden = false;
+    clearConfirmTimer = setTimeout(resetClearConfirm, 5000);
+    return;
+  }
+  resetClearConfirm();
+  cart = [];
+  saveCart();
+  renderCart();
+});
+$("clear-cancel").addEventListener("click", resetClearConfirm);
 
 var payment = CONFIG.payments[0];
 function payLabel(value) {
@@ -1862,11 +2037,15 @@ $("send-order").addEventListener("click", function () {
      Não há campo de telefone no formulário: o telefone é implícito, pois
      o pedido chega pelo WhatsApp do cliente. */
   if (fulfillment === "Entrega" && !address) { err.textContent = "Informe o endereço de entrega para concluir o pedido."; err.style.display = "block"; $("customer-address").focus(); return; }
-  /* Bloqueio fora do horário, validado no momento da finalização (fuso de São Paulo). */
+  /* Bloqueio fora do horário, validado no momento da finalização (fuso de São Paulo).
+     Garantia final (§2.2 item 3): mesmo que o temporizador ainda não tenha
+     disparado (aba em segundo plano), o clique tem reação visível imediata. */
   if (!isOpenAt(CONFIG.hours, new Date())) {
-    var next = nextOpeningText(CONFIG.hours, new Date());
-    err.textContent = next ? "Estamos fechados agora · abre " + next + "." : "Estamos fechados agora.";
+    err.textContent = closedNoticeText();
     err.style.display = "block";
+    showToast(closedNoticeText());
+    refreshSendState();
+    scheduleOpenStateRefresh();
     return;
   }
   var lines = [];
