@@ -1,10 +1,10 @@
-# Cardápio Digital — Modelo base (v6.2.3)
+# Cardápio Digital — Modelo base (v7.1.5)
 
 Modelo de cardápio digital para hamburgueria, pronto para adaptar para cada cliente.
 
 **Site ao vivo:** https://faksine.github.io/sites-e-cardapios-digitais/
 
-**Versão:** v6.2.3 (a que está no ar). A hamburgueria do exemplo é fictícia ("Smash do Bairro", Guarulhos — SP).
+**Versão:** v7.1.5 (a que está no ar). Carimbo: FAKSINE · Template v7.1.5 · cb738663. A hamburgueria do exemplo é fictícia (Smash do Bairro, Guarulhos — SP).
 
 ## O que tem neste repositório
 
@@ -17,26 +17,15 @@ O cliente abre o link (ou QR Code), escolhe os pratos, marca o ponto da carne e 
 
 ## Como trocar os dados da loja
 
-Tudo se troca dentro do `index.html`. Dá para editar aqui mesmo no GitHub: abra o arquivo, clique no lápis, procure o texto, troque e salve.
+Os dados da loja **não** ficam em literais editáveis dentro do `index.html`: eles vivem nos blocos CONFIG e CATALOG, gerados pelo build (`v7/build/build.py`) a partir dos arquivos do cliente. **Não edite literais no `index.html`** — qualquer edição direta seria sobrescrita na próxima geração e pode quebrar o arquivo.
 
-**Número do WhatsApp** — é para onde vão os pedidos. Hoje está um número fictício de exemplo.
-Procure por:
+Para trocar os dados, peça para o Muse regenerar o `index.html` com os dados do cliente:
 
-`var WHATSAPP_NUMBER = "5511999999999"; // FICTÍCIO — trocar pelo número do cliente`
-
-Troque `5511999999999` pelo número real, com DDI + DDD e só números (ex.: 5511912345678). Só existe um lugar para trocar.
-
-**Nome da loja** — procure por `Smash do Bairro` e troque pelo nome da loja do cliente, em todos os lugares onde aparecer (título da página e cabeçalho).
-
-**Preços** — os preços estão em centavos, no script do final do arquivo. Ex.: `price: 2490` significa R$ 24,90. Procure por `price:` na lista de pratos e troque os valores. Os adicionais também estão em centavos (ex.: bacon `600` = R$ 6,00). O combo tem preço próprio: `COMBO_PRICE = 1490`.
-
-**Taxa de entrega, prazo e cidade** — procure por:
-
-`var DELIVERY = { fee: 500, timeMin: 30, timeMax: 50, area: "Guarulhos — SP" };`
-
-`fee` é a taxa em centavos (500 = R$ 5,00), `timeMin` e `timeMax` são o prazo em minutos e `area` é a cidade.
-
-**Razão social e CNPJ** — procure por `Smash do Bairro Lanches Ltda. (empresa fictícia, só para demonstração deste modelo), CNPJ 00.000.000/0001-00 (fictício)` dentro da política de privacidade e troque pelos dados reais da loja.
+- **Nome da loja** — o nome vai para o título da página, o cabeçalho, a faixa de entrega, a política de privacidade e a mensagem do WhatsApp.
+- **Número do WhatsApp** — é para onde vão os pedidos. Hoje está um número fictício de exemplo. O número real vai em `CONFIG.whatsapp`, com DDI + DDD e só números (ex.: 5511912345678). Só existe um lugar para trocar.
+- **Preços** — os preços ficam no CATALOG, em centavos. Ex.: `price: 2490` significa R$ 24,90. Os adicionais também estão em centavos (ex.: bacon `600` = R$ 6,00). O combo tem preço próprio.
+- **Taxa de entrega, prazo e cidade** — ficam em `CONFIG.delivery`: a taxa em centavos (500 = R$ 5,00), o prazo em minutos e a cidade/área de entrega.
+- **Razão social e CNPJ** — ficam na política de privacidade, dentro do CONFIG. Hoje estão os dados fictícios do exemplo ("Smash do Bairro Lanches Ltda. (empresa fictícia, só para demonstração deste modelo), CNPJ 00.000.000/0001-00 (fictício)") — troque pelos dados reais da loja.
 
 ## Como trocar as fotos (atenção)
 
